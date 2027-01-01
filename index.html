@@ -6,29 +6,27 @@
   <title>Crunch N More | فواكه مجففة بالتجميد</title>
   <style>
     :root {
-      --bg: #faf6f0;
+      --bg: #faf7f2;
       --card: #ffffff;
-      --text: #221d1a;
-      --muted: #6c625b;
-      --accent: #b84a27;
-      --accent-dark: #8f3518;
-      --border: #eadfd3;
-      --hero-bg: linear-gradient(135deg, #fff7ed, #f5e6d8);
-      --pill-bg: #faf6f0;
-      --header-bg: rgba(250, 246, 240, 0.94);
+      --text: #1f1b18;
+      --muted: #665e58;
+      --accent: #c84b31;
+      --accent-dark: #a63822;
+      --border: #e6ddd3;
+      --pill-bg: #f6f1eb;
+      --header-bg: rgba(250, 247, 242, 0.94);
     }
 
     html[data-theme="dark"] {
-      --bg: #14110f;
-      --card: #1f1a17;
-      --text: #f5efe9;
-      --muted: #b8aba1;
-      --accent: #d8633b;
-      --accent-dark: #b84a27;
-      --border: #362d27;
-      --hero-bg: linear-gradient(135deg, #271f1a, #1c1613);
-      --pill-bg: #29221e;
-      --header-bg: rgba(20, 17, 15, 0.92);
+      --bg: #151312;
+      --card: #201c1a;
+      --text: #f5f1ec;
+      --muted: #b6aea7;
+      --accent: #df6349;
+      --accent-dark: #c84b31;
+      --border: #36302c;
+      --pill-bg: #2a2522;
+      --header-bg: rgba(21, 19, 18, 0.92);
     }
 
     * { box-sizing: border-box; }
@@ -40,6 +38,84 @@
       line-height: 1.5;
       transition: background 0.2s ease, color 0.2s ease;
     }
+
+    .splash {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 18px;
+      background:
+        linear-gradient(rgba(255, 252, 247, 0.14), rgba(255, 252, 247, 0.22)),
+        url("IMG_6730.png") center/cover no-repeat;
+      color: var(--text);
+    }
+    html[data-theme="dark"] .splash {
+      background:
+        linear-gradient(rgba(15, 13, 12, 0.35), rgba(15, 13, 12, 0.48)),
+        url("IMG_6730.png") center/cover no-repeat;
+      color: #fff;
+    }
+    .splash-content {
+      max-width: 460px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 18px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+    }
+    html[data-theme="dark"] .splash-content {
+      background: rgba(21, 19, 18, 0.78);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .splash-logo {
+      width: min(240px, 66vw);
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 20px;
+      background: transparent;
+    }
+    .splash h1 { margin: 0; font-size: 1.9rem; letter-spacing: 0.4px; }
+    .splash p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    .splash-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .enter-btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .enter-btn:hover { background: var(--accent-dark); }
+    .splash-theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .store-page { display: none; min-height: 100vh; }
+    .store-page.active { display: block; }
     header {
       position: sticky;
       top: 0;
@@ -59,20 +135,17 @@
       gap: 10px;
       font-weight: 800;
       font-size: 1.05rem;
+      cursor: pointer;
     }
     .brand img {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border);
+      object-fit: contain;
+      background: transparent;
     }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .theme-btn {
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .theme-btn, .home-btn {
       background: var(--pill-bg);
       color: var(--text);
       border: 1px solid var(--border);
@@ -93,20 +166,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 18px 14px 60px;
-    }
-    .hero {
-      background: var(--hero-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .hero h1 { margin: 0 0 6px; font-size: 1.35rem; }
-    .hero p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    main { max-width: 980px; margin: 0 auto; padding: 18px 14px 60px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -165,7 +225,7 @@
     .drawer {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.55);
+      background: rgba(0,0,0,0.5);
       display: none;
       justify-content: flex-end;
       z-index: 50;
@@ -211,24 +271,35 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <img src="IMG_5962.jpeg" alt="Crunch N More" onerror="this.style.display='none'" />
-      <span>Crunch N More</span>
+  <section class="splash" id="splashPage">
+    <div class="splash-content">
+      <img class="splash-logo" src="IMG_5962.jpeg" alt="Crunch N More" onerror="this.style.display='none'" />
+      <h1>Crunch N More</h1>
+      <p>فواكه مجففة بالتجميد — قرمشة طبيعية وطعم مركز</p>
+      <div class="splash-actions">
+        <button class="enter-btn" id="enterStore" type="button">تصفح المنتجات</button>
+        <button class="splash-theme-btn" id="splashThemeToggle" type="button">🌙 ليلي</button>
+      </div>
     </div>
-    <div class="header-actions">
-      <button class="theme-btn" id="themeToggle" type="button">🌙 ليلي</button>
-      <button class="cart-btn" id="openCart" type="button">السلة (<span id="cartCount">0</span>)</button>
-    </div>
-  </header>
+  </section>
 
-  <main>
-    <section class="hero">
-      <h1>فواكه مجففة بالتجميد</h1>
-      <p>اختاري المقاس (M / L) وأضيفي للسلة — الأسعار بالجنيه المصري (EGP).</p>
-    </section>
-    <section class="grid" id="productsGrid"></section>
-  </main>
+  <div class="store-page" id="storePage">
+    <header>
+      <div class="brand" id="backHome">
+        <img src="IMG_5962.jpeg" alt="Crunch N More" onerror="this.style.display='none'" />
+        <span>Crunch N More</span>
+      </div>
+      <div class="header-actions">
+        <button class="home-btn" id="homeBtn" type="button">الرئيسية</button>
+        <button class="theme-btn" id="themeToggle" type="button">🌙 ليلي</button>
+        <button class="cart-btn" id="openCart" type="button">السلة (<span id="cartCount">0</span>)</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid" id="productsGrid"></section>
+    </main>
+  </div>
 
   <div class="drawer" id="cartDrawer">
     <div class="drawer-panel">
@@ -243,34 +314,59 @@
   </div>
 
   <script>
-    const WHATSAPP_NUMBER_HERE = ""; // أضيفي الرقم هنا لاحقاً بصيغة دولية بدون + مثل 2010xxxxxxxx
+    const WHATSAPP_NUMBER_HERE = "";
 
+    const splashPage = document.getElementById("splashPage");
+    const storePage = document.getElementById("storePage");
     const themeToggle = document.getElementById("themeToggle");
+    const splashThemeToggle = document.getElementById("splashThemeToggle");
+
+    function openStore() {
+      splashPage.style.display = "none";
+      storePage.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openHome() {
+      storePage.classList.remove("active");
+      splashPage.style.display = "flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("enterStore").addEventListener("click", openStore);
+    document.getElementById("homeBtn").addEventListener("click", openHome);
+    document.getElementById("backHome").addEventListener("click", openHome);
+
     const savedTheme = localStorage.getItem("cnm_theme") || "light";
     applyTheme(savedTheme);
 
     function applyTheme(mode) {
       document.documentElement.setAttribute("data-theme", mode);
       localStorage.setItem("cnm_theme", mode);
-      themeToggle.textContent = mode === "dark" ? "☀️ نهاري" : "🌙 ليلي";
+      const label = mode === "dark" ? "☀️ نهاري" : "🌙 ليلي";
+      themeToggle.textContent = label;
+      splashThemeToggle.textContent = label;
     }
 
-    themeToggle.addEventListener("click", () => {
+    function toggleTheme() {
       const current = document.documentElement.getAttribute("data-theme");
       applyTheme(current === "dark" ? "light" : "dark");
-    });
+    }
+
+    themeToggle.addEventListener("click", toggleTheme);
+    splashThemeToggle.addEventListener("click", toggleTheme);
 
     const PRODUCTS = [
       { id: 1, name: "فراولة بالشوكولاتة البيضاء 🍓", image: "white-choc-strawberry.jpeg", prices: { M: 450, L: 800 } },
-      { id: 2, name: "باكج مكس وتفاح أخضر بالشطة 🍏", image: "mix-green-apple-chili.jpeg", prices: { PKG: 700 } },
-      { id: 3, name: "آيسكريم 🍨", image: "icecream.jpeg", prices: { M: 350 } },
+      { id: 2, name: "باكج مكس وتفاح أخضر بالشطة 🍏", image: "-green-apple-chili.png", prices: { PKG: 700 } },
+      { id: 3, name: "آيسكريم 🍨", image: "icecream.jpeg.png", prices: { M: 350 } },
       { id: 4, name: "أناناس 🍍", image: "pineapple.png", prices: { M: 450, L: 800 } },
       { id: 5, name: "مكس كيوي وفراولة 🥝🍓", image: "kiwi-strawberry.png", prices: { M: 450, L: 800 } },
       { id: 6, name: "كيوي 🥝", image: "kiwi.png", prices: { M: 450, L: 800 } },
       { id: 7, name: "موز وفراولة 🍌🍓", image: "banana-strawberry.png", prices: { M: 450, L: 800 } },
-      { id: 8, name: "موز 🍌", image: "banana.jpeg", prices: { M: 450, L: 800 } },
+      { id: 8, name: "موز 🍌", image: "banana.png", prices: { M: 450, L: 800 } },
       { id: 9, name: "فراولة 🍓", image: "strawberry.jpeg", prices: { M: 450, L: 800 } },
-      { id: 10, name: "مانجو 🥭", image: "mango.jpeg", prices: { M: 450, L: 800 } },
+      { id: 10, name: "مانجو 🥭", image: "mango.png", prices: { M: 450, L: 800 } },
       { id: 11, name: "أناناس وفراولة 🍍🍓", image: "pineapple-strawberry.png", prices: { M: 450, L: 800 } },
       { id: 12, name: "مكس فواكه (مشكل 1) 🥗", image: "mix-fruits-1.png", prices: { M: 450, L: 800 } },
       { id: 13, name: "مكس فواكه (مشكل 2) 🥗", image: "mix-fruits-2.png", prices: { M: 450, L: 800 } },
