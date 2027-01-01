@@ -7,26 +7,28 @@
   <style>
     :root {
       --bg: #faf7f2;
-      --card: #ffffff;
-      --text: #1f1b18;
-      --muted: #665e58;
-      --accent: #c84b31;
-      --accent-dark: #a63822;
-      --border: #e6ddd3;
-      --pill-bg: #f6f1eb;
-      --header-bg: rgba(250, 247, 242, 0.94);
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #1c1917;
+      --accent-dark: #292524;
+      --accent-text: #ffffff;
+      --border: rgba(28, 25, 23, 0.14);
+      --pill-bg: rgba(245, 240, 234, 0.9);
+      --header-bg: rgba(255, 255, 255, 0.88);
     }
 
     html[data-theme="dark"] {
-      --bg: #151312;
-      --card: #201c1a;
+      --bg: #12100e;
+      --card: rgba(28, 25, 23, 0.9);
       --text: #f5f1ec;
       --muted: #b6aea7;
-      --accent: #df6349;
-      --accent-dark: #c84b31;
-      --border: #36302c;
-      --pill-bg: #2a2522;
-      --header-bg: rgba(21, 19, 18, 0.92);
+      --accent: #f5f1ec;
+      --accent-dark: #e2dad0;
+      --accent-text: #1c1917;
+      --border: rgba(255, 255, 255, 0.16);
+      --pill-bg: rgba(41, 37, 36, 0.9);
+      --header-bg: rgba(20, 18, 16, 0.86);
     }
 
     * { box-sizing: border-box; }
@@ -39,6 +41,7 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
+    /* الصفحة الأولى: باك جراوند الفواكه + اللوجو الكبير بهويته */
     .splash {
       min-height: 100vh;
       position: relative;
@@ -48,14 +51,14 @@
       text-align: center;
       padding: 28px 18px;
       background:
-        linear-gradient(rgba(255, 252, 247, 0.14), rgba(255, 252, 247, 0.22)),
-        url("IMG_6730.png") center/cover no-repeat;
+        linear-gradient(rgba(255, 252, 247, 0.12), rgba(255, 252, 247, 0.2)),
+        url("IMG_6730.png") center/cover fixed no-repeat;
       color: var(--text);
     }
     html[data-theme="dark"] .splash {
       background:
         linear-gradient(rgba(15, 13, 12, 0.35), rgba(15, 13, 12, 0.48)),
-        url("IMG_6730.png") center/cover no-repeat;
+        url("IMG_6730.png") center/cover fixed no-repeat;
       color: #fff;
     }
     .splash-content {
@@ -65,15 +68,15 @@
       flex-direction: column;
       align-items: center;
       gap: 16px;
-      padding: 24px 18px;
+      padding: 26px 20px;
       border-radius: 28px;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
     }
     html[data-theme="dark"] .splash-content {
-      background: rgba(21, 19, 18, 0.78);
+      background: rgba(21, 19, 18, 0.82);
       border-color: rgba(255, 255, 255, 0.16);
     }
     .splash-logo {
@@ -94,7 +97,7 @@
     }
     .enter-btn {
       background: var(--accent);
-      color: #fff;
+      color: var(--accent-text);
       border: 0;
       border-radius: 999px;
       padding: 12px 26px;
@@ -114,14 +117,26 @@
       cursor: pointer;
     }
 
-    .store-page { display: none; min-height: 100vh; }
+    /* الصفحة الثانية: المتجر مع نفس باك جراوند الفواكه */
+    .store-page {
+      display: none;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(255, 252, 247, 0.25), rgba(255, 252, 247, 0.35)),
+        url("IMG_6730.png") center/cover fixed no-repeat;
+    }
+    html[data-theme="dark"] .store-page {
+      background:
+        linear-gradient(rgba(15, 13, 12, 0.58), rgba(15, 13, 12, 0.68)),
+        url("IMG_6730.png") center/cover fixed no-repeat;
+    }
     .store-page.active { display: block; }
     header {
       position: sticky;
       top: 0;
       z-index: 10;
       background: var(--header-bg);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
@@ -158,7 +173,7 @@
     }
     .cart-btn {
       background: var(--accent);
-      color: #fff;
+      color: var(--accent-text);
       border: 0;
       border-radius: 999px;
       padding: 8px 14px;
@@ -174,11 +189,13 @@
     }
     .card {
       background: var(--card);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
     .card img {
       width: 100%;
@@ -206,20 +223,21 @@
       cursor: pointer;
     }
     .size-btn.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
     }
     .add-btn {
       margin-top: auto;
       width: 100%;
       border: 0;
       border-radius: 12px;
-      padding: 9px;
+      padding: 10px;
       background: var(--accent);
-      color: #fff;
+      color: var(--accent-text);
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
     .add-btn:hover { background: var(--accent-dark); }
     .drawer {
@@ -234,6 +252,7 @@
     .drawer-panel {
       width: min(400px, 100%);
       background: var(--card);
+      backdrop-filter: blur(12px);
       color: var(--text);
       height: 100%;
       padding: 18px;
@@ -254,9 +273,10 @@
     .remove-btn {
       border: 0;
       background: transparent;
-      color: var(--accent);
+      color: var(--muted);
       font-weight: 700;
       cursor: pointer;
+      text-decoration: underline;
     }
     .checkout-btn {
       width: 100%;
