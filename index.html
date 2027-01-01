@@ -322,6 +322,18 @@
       gap: 10px;
       flex: 1;
     }
+    .promo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      background: linear-gradient(135deg, #b91c1c, #ea580c);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
     .title { font-weight: 800; font-size: 1rem; }
     .sizes { display: flex; gap: 6px; flex-wrap: wrap; }
     .size-btn {
@@ -339,6 +351,12 @@
       background: var(--accent);
       color: var(--accent-text);
       border-color: var(--accent);
+    }
+    .old-price {
+      text-decoration: line-through;
+      opacity: 0.7;
+      font-size: 0.8em;
+      margin-inline-end: 4px;
     }
     .add-btn {
       margin-top: auto;
@@ -637,7 +655,7 @@
 
     const PRODUCTS = [
       { id: 1, name: "فراولة بالشوكولاتة البيضاء 🍓", cat: "special", tag: "شوكولاتة", image: "white-choc-strawberry.png", swatchColor: "#efe6dc", prices: { M: 450, L: 800 } },
-      { id: 2, name: "باكج مكس وتفاح أخضر بالشطة 🍏", cat: "mix", tag: "باكج", image: "-green-apple-chili.png", prices: { PKG: 700 } },
+      { id: 2, name: "باكج مكس وتفاح أخضر بالشطة 🍏", cat: "mix", tag: "باكج", promo: "عرض التوفير الكبير 🔥🚀", oldPrice: 900, image: "-green-apple-chili.png", prices: { PKG: 700 } },
       { id: 3, name: "آيسكريم 🍨", cat: "special", tag: "مميز", image: "icecream.jpeg.png", prices: { M: 350 } },
       { id: 4, name: "أناناس 🍍", cat: "fruit", tag: "طبيعي", image: "pineapple.png", prices: { M: 450, L: 800 } },
       { id: 5, name: "مكس كيوي وفراولة 🥝🍓", cat: "mix", tag: "مكس", image: "kiwi-strawberry.png", prices: { M: 450, L: 800 } },
@@ -647,11 +665,11 @@
       { id: 9, name: "فراولة حامضة 🍓", cat: "fruit", tag: "طبيعي", image: "strawberry.png", swatchColor: "#e88d9c", prices: { M: 450, L: 800 } },
       { id: 10, name: "مانجو 🥭", cat: "fruit", tag: "طبيعي", image: "mango.png", prices: { M: 450, L: 800 } },
       { id: 11, name: "أناناس وفراولة 🍍🍓", cat: "mix", tag: "مكس", image: "pineapple-strawberry.png", prices: { M: 450, L: 800 } },
-      { id: 12, name: "باكج 1 (أناناس وفراولة ومكس 3 أنواع) 🍍🍓🥗", cat: "mix", tag: "باكج", image: "mix-fruits-1.png", prices: { PKG: 1050 } },
-      { id: 13, name: "باكج 2 (فراولة ومشكل) 🍓🥗", cat: "mix", tag: "باكج", image: "mix-fruits-2.png", prices: { PKG: 700 } },
+      { id: 12, name: "باكج 1 (أناناس وفراولة ومكس 3 أنواع) 🍍🍓🥗", cat: "mix", tag: "باكج", promo: "عرض التوفير الكبير 🔥🚀", oldPrice: 1350, image: "mix-fruits-1.png", prices: { PKG: 1050 } },
+      { id: 13, name: "باكج 2 (فراولة ومشكل) 🍓🥗", cat: "mix", tag: "باكج", promo: "عرض التوفير الكبير 🔥🚀", oldPrice: 900, image: "mix-fruits-2.png", prices: { PKG: 700 } },
       { id: 14, name: "أناناس وفراولة (2) 🍍🍓", cat: "mix", tag: "مكس", image: "pineapple-strawberry-2.png", prices: { M: 450, L: 800 } },
       { id: 15, name: "مانجو سبايسي 🥭🌶️", cat: "special", tag: "سبايسي", image: "mango-spicy.png", prices: { M: 450, L: 800 } },
-      { id: 16, name: "باكج 3 (مكس + مانجو سبايسي) 🥗🌶️", cat: "mix", tag: "باكج", image: "mix-mango-spicy.png", prices: { PKG: 700 } },
+      { id: 16, name: "باكج 3 (مكس + مانجو سبايسي) 🥗🌶️", cat: "mix", tag: "باكج", promo: "عرض التوفير الكبير 🔥🚀", oldPrice: 900, image: "mix-mango-spicy.png", prices: { PKG: 700 } },
       { id: 17, name: "تفاح أحمر 🍎", cat: "fruit", tag: "طبيعي", image: "apple.png", prices: { M: 400, L: 750 } },
       { id: 18, name: "مكس فواكه مشكل 🥗", cat: "mix", tag: "مكس", image: "mix-fruits.png", prices: { M: 450, L: 800 } },
       { id: 19, name: "فراولة بالسكر 🍓", cat: "special", tag: "بالسكر", image: "strawberry-sugar.png", swatchColor: "#f7d4de", prices: { M: 450, L: 800 } },
@@ -701,11 +719,14 @@
             ${mediaHtml}
           </div>
           <div class="card-body">
+            ${p.promo ? `<span class="promo-pill">${p.promo}</span>` : ""}
             <div class="title">${p.name}</div>
             <div class="sizes">
               ${sizeKeys.map((k) => `
                 <button type="button" class="size-btn ${selectedSize[p.id] === k ? "active" : ""}" data-size="${k}">
-                  ${k === "PKG" ? "باكج" : k}: ${p.prices[k]} EGP
+                  ${k === "PKG" ? "باكج" : k}:
+                  ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
+                  ${p.prices[k]} EGP
                 </button>
               `).join("")}
             </div>
