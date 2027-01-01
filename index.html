@@ -125,6 +125,32 @@
       cursor: pointer;
     }
 
+    .social-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+      width: 100%;
+    }
+    .social-btn {
+      text-decoration: none;
+      background: var(--pill-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .social-btn:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
     .store-page {
       display: none;
       min-height: 100vh;
@@ -349,6 +375,11 @@
         <button class="enter-btn" id="enterStore" type="button">تصفح المنتجات</button>
         <button class="splash-theme-btn" id="splashThemeToggle" type="button">🌙 ليلي</button>
       </div>
+      <div class="social-links" aria-label="حسابات التواصل الاجتماعي">
+        <a class="social-btn" id="igLink" href="https://www.instagram.com/crunch.n.more?jplx=NjZ5d29qOXRoZjg2&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="social-btn" id="ttLink" href="https://www.tiktok.com/@crunch.n.more" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="social-btn" id="fbLink" href="https://www.facebook.com/share/1KpepEUy8M/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
     </div>
   </section>
 
@@ -390,4 +421,211 @@
         </div>
         <div>
           <label for="customerAddress">العنوان *</label>
-          <textarea id="customerAddress" required placeholder="المنطقة، الشارع، رقم العمارة، الدور"></
+          <textarea id="customerAddress" required placeholder="المنطقة، الشارع، رقم العمارة، الدور"></textarea>
+        </div>
+        <div>
+          <label for="customerPhone">رقم الهاتف *</label>
+          <input id="customerPhone" type="tel" required placeholder="01xxxxxxxxx" />
+        </div>
+        <div>
+          <label for="backupPhone">رقم احتياطي</label>
+          <input id="backupPhone" type="tel" placeholder="اختياري" />
+        </div>
+        <div class="form-note" id="formNote"></div>
+        <button class="checkout-btn" id="checkoutBtn" type="submit">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER_HERE = "";
+    const SOCIAL_LINKS = {
+      instagram: "https://www.instagram.com/crunch.n.more?jplx=NjZ5d29qOXRoZjg2&utm_source=qr",
+      tiktok: "https://www.tiktok.com/@crunch.n.more",
+      facebook: "https://www.facebook.com/share/1KpepEUy8M/?mibextid=wwXIfr"
+    };
+
+    document.getElementById("igLink").href = SOCIAL_LINKS.instagram;
+    document.getElementById("ttLink").href = SOCIAL_LINKS.tiktok;
+    document.getElementById("fbLink").href = SOCIAL_LINKS.facebook;
+
+    const splashPage = document.getElementById("splashPage");
+    const storePage = document.getElementById("storePage");
+    const themeToggle = document.getElementById("themeToggle");
+    const splashThemeToggle = document.getElementById("splashThemeToggle");
+
+    function openStore() {
+      splashPage.style.display = "none";
+      storePage.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function openHome() {
+      storePage.classList.remove("active");
+      splashPage.style.display = "flex";
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.getElementById("enterStore").addEventListener("click", openStore);
+    document.getElementById("homeBtn").addEventListener("click", openHome);
+    document.getElementById("backHome").addEventListener("click", openHome);
+
+    const savedTheme = localStorage.getItem("cnm_theme") || "light";
+    applyTheme(savedTheme);
+
+    function applyTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      localStorage.setItem("cnm_theme", mode);
+      const label = mode === "dark" ? "☀️ نهاري" : "🌙 ليلي";
+      themeToggle.textContent = label;
+      splashThemeToggle.textContent = label;
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    themeToggle.addEventListener("click", toggleTheme);
+    splashThemeToggle.addEventListener("click", toggleTheme);
+
+    const PRODUCTS = [
+      { id: 1, name: "فراولة بالشوكولاتة البيضاء 🍓", image: "white-choc-strawberry.jpeg", prices: { M: 450, L: 800 } },
+      { id: 2, name: "باكج مكس وتفاح أخضر بالشطة 🍏", image: "-green-apple-chili.png", prices: { PKG: 700 } },
+      { id: 3, name: "آيسكريم 🍨", image: "icecream.jpeg.png", prices: { M: 350 } },
+      { id: 4, name: "أناناس 🍍", image: "pineapple.png", prices: { M: 450, L: 800 } },
+      { id: 5, name: "مكس كيوي وفراولة 🥝🍓", image: "kiwi-strawberry.png", prices: { M: 450, L: 800 } },
+      { id: 6, name: "كيوي 🥝", image: "kiwi.png", prices: { M: 450, L: 800 } },
+      { id: 7, name: "موز وفراولة 🍌🍓", image: "banana-strawberry.png", prices: { M: 450, L: 800 } },
+      { id: 8, name: "موز 🍌", image: "banana.png", prices: { M: 450, L: 800 } },
+      { id: 9, name: "فراولة 🍓", image: "strawberry.jpeg", prices: { M: 450, L: 800 } },
+      { id: 10, name: "مانجو 🥭", image: "mango.png", prices: { M: 450, L: 800 } },
+      { id: 11, name: "أناناس وفراولة 🍍🍓", image: "pineapple-strawberry.png", prices: { M: 450, L: 800 } },
+      { id: 12, name: "مكس فواكه (مشكل 1) 🥗", image: "mix-fruits-1.png", prices: { M: 450, L: 800 } },
+      { id: 13, name: "مكس فواكه (مشكل 2) 🥗", image: "mix-fruits-2.png", prices: { M: 450, L: 800 } },
+      { id: 14, name: "أناناس وفراولة (2) 🍍🍓", image: "pineapple-strawberry-2.png", prices: { M: 450, L: 800 } },
+      { id: 15, name: "مانجو سبايسي 🥭🌶️", image: "mango-spicy.png", prices: { M: 450, L: 800 } },
+      { id: 16, name: "مكس + مانجو سبايسي 🥗🌶️", image: "mix-mango-spicy.png", prices: { M: 450, L: 800 } },
+      { id: 17, name: "تفاح أحمر 🍎", image: "apple.png", prices: { M: 450, L: 800 } },
+      { id: 18, name: "مكس فواكه مشكل 🥗", image: "mix-fruits.png", prices: { M: 450, L: 800 } },
+      { id: 19, name: "فراولة بالسكر 🍓", image: "strawberry-sugar.jpeg", prices: { M: 450, L: 800 } }
+    ];
+
+    const selectedSize = {};
+    const cart = [];
+    const grid = document.getElementById("productsGrid");
+
+    PRODUCTS.forEach((p) => {
+      const sizeKeys = Object.keys(p.prices);
+      selectedSize[p.id] = sizeKeys[0];
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.name}" loading="lazy" />
+        <div class="card-body">
+          <div class="title">${p.name}</div>
+          <div class="sizes" id="sizes-${p.id}">
+            ${sizeKeys.map((k, idx) => `
+              <button type="button" class="size-btn ${idx === 0 ? "active" : ""}" data-size="${k}">
+                ${k === "PKG" ? "باكج" : k}: ${p.prices[k]} EGP
+              </button>
+            `).join("")}
+          </div>
+          <button type="button" class="add-btn">أضف للسلة</button>
+        </div>
+      `;
+
+      card.querySelectorAll(".size-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          card.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedSize[p.id] = btn.dataset.size;
+        });
+      });
+
+      card.querySelector(".add-btn").addEventListener("click", () => {
+        const size = selectedSize[p.id];
+        cart.push({ name: p.name, size, price: p.prices[size] });
+        renderCart();
+      });
+
+      grid.appendChild(card);
+    });
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.length;
+      const itemsEl = document.getElementById("cartItems");
+      itemsEl.innerHTML = cart.length ? "" : "<p style='color:var(--muted)'>السلة فارغة.</p>";
+      let total = 0;
+
+      cart.forEach((item, i) => {
+        total += item.price;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div><strong>${item.name}</strong><br><small>${item.size} — ${item.price} EGP</small></div>
+          <button class="remove-btn" type="button">حذف</button>
+        `;
+        row.querySelector(".remove-btn").addEventListener("click", () => {
+          cart.splice(i, 1);
+          renderCart();
+        });
+        itemsEl.appendChild(row);
+      });
+
+      document.getElementById("cartTotal").textContent = total;
+    }
+
+    const drawer = document.getElementById("cartDrawer");
+    document.getElementById("openCart").addEventListener("click", () => drawer.classList.add("open"));
+    document.getElementById("closeCart").addEventListener("click", () => drawer.classList.remove("open"));
+
+    const checkoutForm = document.getElementById("checkoutForm");
+    const formNote = document.getElementById("formNote");
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formNote.textContent = "";
+
+      if (!cart.length) {
+        formNote.textContent = "أضيفي منتجاً واحداً على الأقل للسلة قبل التأكيد.";
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const backupPhone = document.getElementById("backupPhone").value.trim();
+
+      if (!name || !address || !phone) {
+        formNote.textContent = "يرجى إدخال الاسم والعنوان ورقم الهاتف.";
+        return;
+      }
+
+      const lines = cart.map((c, idx) => `${idx + 1}. ${c.name} (${c.size}) - ${c.price} EGP`);
+      const total = cart.reduce((s, c) => s + c.price, 0);
+      const summary = [
+        "طلب جديد من Crunch N More",
+        "------------------------",
+        ...lines,
+        `الإجمالي: ${total} EGP`,
+        "------------------------",
+        `الاسم: ${name}`,
+        `العنوان: ${address}`,
+        `الرقم: ${phone}`,
+        `رقم احتياطي: ${backupPhone || "غير متوفر"}`
+      ].join("\n");
+
+      if (!WHATSAPP_NUMBER_HERE) {
+        formNote.textContent = "تم تجهيز بيانات الطلب. أضيفي رقم الواتساب في WHATSAPP_NUMBER_HERE لتفعيل الإرسال المباشر.";
+        return;
+      }
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER_HERE}?text=${encodeURIComponent(summary)}`, "_blank");
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>
