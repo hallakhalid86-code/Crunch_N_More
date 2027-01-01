@@ -1,38 +1,100 @@
-
-      align-items: center;
-      padding: 14px 0;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crunch N More | فواكه مجففة بالتبريد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2d4f3e;
+      --primary-dark: #1d3529;
+      --accent: #d97736;
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #1e2622;
+      --muted: #5d6962;
+      --border: #e3dfd6;
     }
 
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-decoration: none;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Cairo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 12px; }
+    .logo { font-size: 1.25rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.95rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; text-decoration: none; padding: 11px 22px; border-radius: 12px; font-weight: 700; }
+    .btn-accent { background: var(--accent); }
+    .hero { background: var(--primary); color: #fff; padding: 72px 0 64px; text-align: center; }
+    .badge { display: inline-block; background: rgba(255, 255, 255, 0.14); padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.25; margin-bottom: 14px; }
+    .hero p { max-width: 650px; margin: 0 auto 24px; opacity: 0.95; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; padding: 48px 0 64px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .card h2 { font-size: 1.2rem; color: var(--primary-dark); margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .price { font-weight: 800; color: var(--accent); margin-top: 8px; }
+    footer { background: var(--primary-dark); color: #f6f4ef; text-align: center; padding: 28px 20px; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#">Crunch N More</a>
+      <ul class="nav-links">
+        <li><a href="#products">المنتجات</a></li>
+        <li><a href="#order">الطلب</a></li>
+      </ul>
+      <a class="btn" href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20Crunch%20N%20More">اطلب الآن</a>
+    </div>
+  </header>
 
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      list-style: none;
-    }
+  <section class="hero">
+    <div class="container">
+      <span class="badge">فواكه مجففة بالتبريد</span>
+      <h1>قرمشة طبيعية بطعم الفاكهة الأصلي</h1>
+      <p>سناك خفيف وصحي بدون إضافات صناعية يحافظ على النكهة والقيمة الغذائية.</p>
+      <a class="btn btn-accent" href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20Crunch%20N%20More">تواصل عبر واتساب</a>
+    </div>
+  </section>
 
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
+  <main id="products" class="container">
+    <section class="grid">
+      <article class="card">
+        <div>
+          <h2>مانجو مجفف بالتبريد</h2>
+          <p>شرائح مقرمشة غنية بالنكهة الاستوائية الطبيعية.</p>
+          <div class="price">السعر: حدّثي السعر هنا</div>
+        </div>
+        <a class="btn" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%85%D8%A7%D9%86%D8%AC%D9%88">طلب المنتج</a>
+      </article>
 
-    .hero {
-      background: var(--primary);
-      color: #fff;
-      padding: 72px 0 64px;
-      text-align: center;
-    }
+      <article class="card">
+        <div>
+          <h2>فراولة مقرمشة</h2>
+          <p>خفيفة ومناسبة للأطفال والقهوة والمكتب.</p>
+          <div class="price">السعر: حدّثي السعر هنا</div>
+        </div>
+        <a class="btn" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%81%D8%B1%D8%A7%D9%88%D9%84%D8%A9">طلب المنتج</a>
+      </article>
 
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.9
+      <article class="card">
+        <div>
+          <h2>بوكس التذوق المتنوع</h2>
+          <p>تشكيلة مختارة من أشهر نكهات Crunch N More.</p>
+          <div class="price">السعر: حدّثي السعر هنا</div>
+        </div>
+        <a class="btn" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%88%D9%83%D8%B3%20%D8%A7%D9%84%D8%AA%D8%B0%D9%88%D9%82">طلب البوكس</a>
+      </article>
+    </section>
+  </main>
+
+  <footer id="order">
+    <div class="container">Crunch N More — جميع الحقوق محفوظة</div>
+  </footer>
+</body>
+</html>
