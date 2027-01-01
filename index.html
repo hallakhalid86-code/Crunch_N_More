@@ -576,6 +576,15 @@
     const WHATSAPP_NUMBER = "";
     const COUPONS = { CRUNCH10: { type: "percent", value: 10 }, HALA50: { type: "fixed", value: 50 } };
 
+    const SOCIAL_LINKS = {
+      instagram: "https://www.instagram.com/crunch.n.more?jplx=NjZ5d29qOXRoZjg2&utm_source=qr",
+      tiktok: "https://www.tiktok.com/@crunch.n.more",
+      facebook: "https://www.facebook.com/share/1KpepEUy8M/?mibextid=wwXIfr"
+    };
+    document.getElementById("igLink").href = SOCIAL_LINKS.instagram;
+    document.getElementById("ttLink").href = SOCIAL_LINKS.tiktok;
+    document.getElementById("fbLink").href = SOCIAL_LINKS.facebook;
+
     const splashPage = document.getElementById("splashPage");
     const storePage = document.getElementById("storePage");
     const themeToggle = document.getElementById("themeToggle");
@@ -608,16 +617,16 @@
       { id: 5, name: "مكس كيوي وفراولة 🥝🍓", cat: "mix", tag: "مكس", image: "kiwi-strawberry.png", prices: { M: 450, L: 800 } },
       { id: 6, name: "كيوي 🥝", cat: "fruit", tag: "طبيعي", image: "kiwi.png", prices: { M: 450, L: 800 } },
       { id: 7, name: "موز وفراولة 🍌🍓", cat: "mix", tag: "مكس", image: "banana-strawberry.png", prices: { M: 450, L: 800 } },
-      { id: 8, name: "موز 🍌", cat: "fruit", tag: "طبيعي", image: "banana.png", prices: { M: 450, L: 800 } },
+      { id: 8, name: "موز 🍌", cat: "fruit", tag: "طبيعي", image: "banana.png", prices: { M: 350, L: 600 } },
       { id: 9, name: "فراولة 🍓", cat: "fruit", tag: "طبيعي", image: "strawberry.jpeg", prices: { M: 450, L: 800 } },
       { id: 10, name: "مانجو 🥭", cat: "fruit", tag: "طبيعي", image: "mango.png", prices: { M: 450, L: 800 } },
       { id: 11, name: "أناناس وفراولة 🍍🍓", cat: "mix", tag: "مكس", image: "pineapple-strawberry.png", prices: { M: 450, L: 800 } },
-      { id: 12, name: "مكس فواكه (مشكل 1) 🥗", cat: "mix", tag: "مكس", image: "mix-fruits-1.png", prices: { M: 450, L: 800 } },
-      { id: 13, name: "مكس فواكه (مشكل 2) 🥗", cat: "mix", tag: "مكس", image: "mix-fruits-2.png", prices: { M: 450, L: 800 } },
+      { id: 12, name: "مكس مشكل 1 (أناناس وفراولة ومكس 3 أنواع) 🍍🍓🥗", cat: "mix", tag: "باكج", image: "mix-fruits-1.png", prices: { PKG: 1050 } },
+      { id: 13, name: "مكس 2 (فراولة ومشكل) 🍓🥗", cat: "mix", tag: "باكج", image: "mix-fruits-2.png", prices: { PKG: 700 } },
       { id: 14, name: "أناناس وفراولة (2) 🍍🍓", cat: "mix", tag: "مكس", image: "pineapple-strawberry-2.png", prices: { M: 450, L: 800 } },
       { id: 15, name: "مانجو سبايسي 🥭🌶️", cat: "special", tag: "سبايسي", image: "mango-spicy.png", prices: { M: 450, L: 800 } },
-      { id: 16, name: "مكس + مانجو سبايسي 🥗🌶️", cat: "special", tag: "سبايسي", image: "mix-mango-spicy.png", prices: { M: 450, L: 800 } },
-      { id: 17, name: "تفاح أحمر 🍎", cat: "fruit", tag: "طبيعي", image: "apple.png", prices: { M: 450, L: 800 } },
+      { id: 16, name: "مكس + مانجو سبايسي 🥗🌶️", cat: "mix", tag: "باكج", image: "mix-mango-spicy.png", prices: { PKG: 700 } },
+      { id: 17, name: "تفاح أحمر 🍎", cat: "fruit", tag: "طبيعي", image: "apple.png", prices: { M: 400, L: 750 } },
       { id: 18, name: "مكس فواكه مشكل 🥗", cat: "mix", tag: "مكس", image: "mix-fruits.png", prices: { M: 450, L: 800 } },
       { id: 19, name: "فراولة بالسكر 🍓", cat: "special", tag: "بالسكر", image: "strawberry-sugar.jpeg", prices: { M: 450, L: 800 } }
     ];
