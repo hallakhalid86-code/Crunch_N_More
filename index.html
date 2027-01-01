@@ -1,116 +1,369 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crunch N More | فواكه مجففة بالتبريد</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>Crunch N More | فواكه مجففة بالتجميد</title>
   <style>
     :root {
-      --primary: #6da17e;
-      --primary-dark: #4f7d5e;
-      --accent: #e04f5f;
-      --accent-blue: #1ea7c9;
-      --surface: rgba(255, 255, 255, 0.96);
-      --text: #1e2a23;
-      --muted: #5a6a60;
-      --border: #d8e5dc;
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --text: #221d1a;
+      --muted: #6c625b;
+      --accent: #b84a27;
+      --accent-dark: #8f3518;
+      --border: #eadfd3;
+      --hero-bg: linear-gradient(135deg, #fff7ed, #f5e6d8);
+      --pill-bg: #faf6f0;
+      --header-bg: rgba(250, 246, 240, 0.94);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { min-height: 100%; background-color: #6da17e; }
-    body {
-      font-family: "Cairo", sans-serif;
-      background-color: #6da17e;
-      background-image: url("IMG_6730.png");
-      background-repeat: repeat;
-      background-size: 320px auto;
-      color: var(--text);
-      line-height: 1.7;
+    html[data-theme="dark"] {
+      --bg: #14110f;
+      --card: #1f1a17;
+      --text: #f5efe9;
+      --muted: #b8aba1;
+      --accent: #d8633b;
+      --accent-dark: #b84a27;
+      --border: #362d27;
+      --hero-bg: linear-gradient(135deg, #271f1a, #1c1613);
+      --pill-bg: #29221e;
+      --header-bg: rgba(20, 17, 15, 0.92);
     }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-    header { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
-    .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 12px; }
-    .logo { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
-    .logo img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; }
-    .nav-links { display: flex; gap: 18px; list-style: none; }
-    .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.95rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 12px; font-weight: 700; white-space: nowrap; }
-    .btn-accent { background: var(--accent); }
-    .hero { color: #fff; padding: 56px 0 48px; text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
-    .hero-logo { width: 150px; height: 150px; border-radius: 24px; object-fit: cover; margin: 0 auto 18px; display: block; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); border: 3px solid rgba(255, 255, 255, 0.6); }
-    .badge { display: inline-block; background: rgba(0, 0, 0, 0.25); backdrop-filter: blur(4px); padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; }
-    h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.25; margin-bottom: 14px; }
-    .hero p { max-width: 650px; margin: 0 auto 24px; opacity: 0.98; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; padding: 16px 0 60px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
-    .card h2 { font-size: 1.2rem; color: var(--primary-dark); margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    .price { font-weight: 800; color: var(--accent-blue); margin-top: 8px; }
-    footer { background: var(--primary-dark); color: #f6f9f7; text-align: center; padding: 26px 20px; font-size: 0.95rem; }
-    @media (max-width: 600px) { .nav-links { display: none; } }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--header-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-btn {
+      background: var(--pill-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cart-btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 60px;
+    }
+    .hero {
+      background: var(--hero-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: var(--pill-bg);
+    }
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .title { font-weight: 700; font-size: 0.98rem; }
+    .sizes { display: flex; gap: 6px; flex-wrap: wrap; }
+    .size-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .size-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    .add-btn {
+      margin-top: auto;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--accent-dark); }
+    .drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer.open { display: flex; }
+    .drawer-panel {
+      width: min(400px, 100%);
+      background: var(--card);
+      color: var(--text);
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+    .remove-btn {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .checkout-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a class="logo" href="#">
-        <img src="IMG_5962.jpeg" alt="Crunch N More Logo" />
-        <span>Crunch N More</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#products">المنتجات</a></li>
-        <li><a href="#order">الطلب</a></li>
-      </ul>
-      <a class="btn" href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20Crunch%20N%20More">اطلب الآن</a>
+    <div class="brand">
+      <img src="IMG_5962.jpeg" alt="Crunch N More" onerror="this.style.display='none'" />
+      <span>Crunch N More</span>
+    </div>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeToggle" type="button">🌙 ليلي</button>
+      <button class="cart-btn" id="openCart" type="button">السلة (<span id="cartCount">0</span>)</button>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <img class="hero-logo" src="IMG_5962.jpeg" alt="Crunch N More" />
-      <span class="badge">فواكه مجففة بالتبريد</span>
-      <h1>قرمشة طبيعية بطعم الفاكهة الأصلي</h1>
-      <p>سناك خفيف وصحي بدون إضافات صناعية يحافظ على النكهة والقيمة الغذائية.</p>
-      <a class="btn btn-accent" href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20Crunch%20N%20More">تواصل عبر واتساب</a>
-    </div>
-  </section>
-
-  <main id="products" class="container">
-    <section class="grid">
-      <article class="card">
-        <div>
-          <h2>مانجو مجفف بالتبريد</h2>
-          <p>شرائح مقرمشة غنية بالنكهة الاستوائية الطبيعية.</p>
-          <div class="price">السعر: حدّثي السعر هنا</div>
-        </div>
-        <a class="btn" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%85%D8%A7%D9%86%D8%AC%D9%88">طلب المنتج</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <h2>فراولة مقرمشة</h2>
-          <p>خفيفة ومناسبة للأطفال والقهوة والمكتب.</p>
-          <div class="price">السعر: حدّثي السعر هنا</div>
-        </div>
-        <a class="btn" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%81%D8%B1%D8%A7%D9%88%D9%84%D8%A9">طلب المنتج</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <h2>بوكس التذوق المتنوع</h2>
-          <p>تشكيلة مختارة من أشهر نكهات Crunch N More.</p>
-          <div class="price">السعر: حدّثي السعر هنا</div>
-        </div>
-        <a class="btn" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%88%D9%83%D8%B3%20%D8%A7%D9%84%D8%AA%D8%B0%D9%88%D9%82">طلب البوكس</a>
-      </article>
+  <main>
+    <section class="hero">
+      <h1>فواكه مجففة بالتجميد</h1>
+      <p>اختاري المقاس (M / L) وأضيفي للسلة — الأسعار بالجنيه المصري (EGP).</p>
     </section>
+    <section class="grid" id="productsGrid"></section>
   </main>
 
-  <footer id="order">
-    <div class="container">Crunch N More — جميع الحقوق محفوظة</div>
-  </footer>
+  <div class="drawer" id="cartDrawer">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;font-size:1.1rem;">سلة الطلب</h2>
+        <button id="closeCart" type="button" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="font-weight:800;font-size:1.05rem;">الإجمالي: <span id="cartTotal">0</span> EGP</div>
+      <button class="checkout-btn" id="checkoutBtn" type="button">إرسال الطلب عبر واتساب (لاحقاً)</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER_HERE = ""; // أضيفي الرقم هنا لاحقاً بصيغة دولية بدون + مثل 2010xxxxxxxx
+
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("cnm_theme") || "light";
+    applyTheme(savedTheme);
+
+    function applyTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      localStorage.setItem("cnm_theme", mode);
+      themeToggle.textContent = mode === "dark" ? "☀️ نهاري" : "🌙 ليلي";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    const PRODUCTS = [
+      { id: 1, name: "فراولة بالشوكولاتة البيضاء 🍓", image: "white-choc-strawberry.jpeg", prices: { M: 450, L: 800 } },
+      { id: 2, name: "باكج مكس وتفاح أخضر بالشطة 🍏", image: "mix-green-apple-chili.jpeg", prices: { PKG: 700 } },
+      { id: 3, name: "آيسكريم 🍨", image: "icecream.jpeg", prices: { M: 350 } },
+      { id: 4, name: "أناناس 🍍", image: "pineapple.png", prices: { M: 450, L: 800 } },
+      { id: 5, name: "مكس كيوي وفراولة 🥝🍓", image: "kiwi-strawberry.png", prices: { M: 450, L: 800 } },
+      { id: 6, name: "كيوي 🥝", image: "kiwi.png", prices: { M: 450, L: 800 } },
+      { id: 7, name: "موز وفراولة 🍌🍓", image: "banana-strawberry.png", prices: { M: 450, L: 800 } },
+      { id: 8, name: "موز 🍌", image: "banana.jpeg", prices: { M: 450, L: 800 } },
+      { id: 9, name: "فراولة 🍓", image: "strawberry.jpeg", prices: { M: 450, L: 800 } },
+      { id: 10, name: "مانجو 🥭", image: "mango.jpeg", prices: { M: 450, L: 800 } },
+      { id: 11, name: "أناناس وفراولة 🍍🍓", image: "pineapple-strawberry.png", prices: { M: 450, L: 800 } },
+      { id: 12, name: "مكس فواكه (مشكل 1) 🥗", image: "mix-fruits-1.png", prices: { M: 450, L: 800 } },
+      { id: 13, name: "مكس فواكه (مشكل 2) 🥗", image: "mix-fruits-2.png", prices: { M: 450, L: 800 } },
+      { id: 14, name: "أناناس وفراولة (2) 🍍🍓", image: "pineapple-strawberry-2.png", prices: { M: 450, L: 800 } },
+      { id: 15, name: "مانجو سبايسي 🥭🌶️", image: "mango-spicy.png", prices: { M: 450, L: 800 } },
+      { id: 16, name: "مكس + مانجو سبايسي 🥗🌶️", image: "mix-mango-spicy.png", prices: { M: 450, L: 800 } },
+      { id: 17, name: "تفاح أحمر 🍎", image: "apple.png", prices: { M: 450, L: 800 } },
+      { id: 18, name: "مكس فواكه مشكل 🥗", image: "mix-fruits.png", prices: { M: 450, L: 800 } },
+      { id: 19, name: "فراولة بالسكر 🍓", image: "strawberry-sugar.jpeg", prices: { M: 450, L: 800 } }
+    ];
+
+    const selectedSize = {};
+    const cart = [];
+    const grid = document.getElementById("productsGrid");
+
+    PRODUCTS.forEach((p) => {
+      const sizeKeys = Object.keys(p.prices);
+      selectedSize[p.id] = sizeKeys[0];
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.name}" loading="lazy" />
+        <div class="card-body">
+          <div class="title">${p.name}</div>
+          <div class="sizes" id="sizes-${p.id}">
+            ${sizeKeys.map((k, idx) => `
+              <button type="button" class="size-btn ${idx === 0 ? "active" : ""}" data-size="${k}">
+                ${k === "PKG" ? "باكج" : k}: ${p.prices[k]} EGP
+              </button>
+            `).join("")}
+          </div>
+          <button type="button" class="add-btn">أضف للسلة</button>
+        </div>
+      `;
+
+      card.querySelectorAll(".size-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          card.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedSize[p.id] = btn.dataset.size;
+        });
+      });
+
+      card.querySelector(".add-btn").addEventListener("click", () => {
+        const size = selectedSize[p.id];
+        cart.push({ name: p.name, size, price: p.prices[size] });
+        renderCart();
+      });
+
+      grid.appendChild(card);
+    });
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.length;
+      const itemsEl = document.getElementById("cartItems");
+      itemsEl.innerHTML = cart.length ? "" : "<p style='color:var(--muted)'>السلة فارغة.</p>";
+      let total = 0;
+
+      cart.forEach((item, i) => {
+        total += item.price;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div><strong>${item.name}</strong><br><small>${item.size} — ${item.price} EGP</small></div>
+          <button class="remove-btn" type="button">حذف</button>
+        `;
+        row.querySelector(".remove-btn").addEventListener("click", () => {
+          cart.splice(i, 1);
+          renderCart();
+        });
+        itemsEl.appendChild(row);
+      });
+
+      document.getElementById("cartTotal").textContent = total;
+    }
+
+    const drawer = document.getElementById("cartDrawer");
+    document.getElementById("openCart").addEventListener("click", () => drawer.classList.add("open"));
+    document.getElementById("closeCart").addEventListener("click", () => drawer.classList.remove("open"));
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.length) return alert("السلة فارغة.");
+      if (!WHATSAPP_NUMBER_HERE) {
+        return alert("لم يتم إضافة رقم الواتساب بعد. أضيفيه في WHATSAPP_NUMBER_HERE لاحقاً.");
+      }
+      const lines = cart.map((c, idx) => `${idx + 1}. ${c.name} (${c.size}) - ${c.price} EGP`);
+      const total = cart.reduce((s, c) => s + c.price, 0);
+      const msg = encodeURIComponent(`طلب جديد من Crunch N More:\n${lines.join("\n")}\nالإجمالي: ${total} EGP`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER_HERE}?text=${msg}`, "_blank");
+    });
+
+    renderCart();
+  </script>
 </body>
 </html>
