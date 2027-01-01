@@ -5,518 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crunch N More | فواكه مجففة بالتجميد</title>
   <style>
-    :root {
-      --bg: #eef5f0;
-      --card: rgba(255, 253, 250, 0.96);
-      --text: #1c1917;
-      --muted: #57534e;
-      --accent: #1c1917;
-      --accent-dark: #292524;
-      --accent-text: #ffffff;
-      --border: rgba(28, 25, 23, 0.12);
-      --pill-bg: #efe9e0;
-      --header-bg: rgba(242, 249, 244, 0.92);
-      --soft-shadow: 0 12px 28px rgba(28, 25, 23, 0.08);
-    }
-
-    html[data-theme="dark"] {
-      --bg: #0d2818;
-      --card: rgba(27, 24, 22, 0.96);
-      --text: #f5f1ec;
-      --muted: #b6aea7;
-      --accent: #f5f1ec;
-      --accent-dark: #e2dad0;
-      --accent-text: #1c1917;
-      --border: rgba(255, 255, 255, 0.14);
-      --pill-bg: #262220;
-      --header-bg: rgba(13, 40, 24, 0.92);
-      --soft-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .splash {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px 18px;
-      background:
-        linear-gradient(rgba(20, 17, 15, 0.28), rgba(20, 17, 15, 0.38)),
-        url("IMG_6730.png") center/cover fixed no-repeat;
-    }
-    .splash-content {
-      max-width: 470px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 28px 22px;
-      border-radius: 28px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: var(--soft-shadow);
-    }
-    .splash-logo {
-      width: min(190px, 56vw);
-      max-height: 170px;
-      object-fit: contain;
-      border-radius: 18px;
-    }
-    .splash h1 { margin: 0; font-size: 1.9rem; letter-spacing: 0.3px; }
-    .splash-lead { margin: 0; font-weight: 700; font-size: 1rem; }
-    .splash-sub { margin: 0; color: var(--muted); font-size: 0.9rem; }
-    .splash-badges {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      width: 100%;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .splash-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 6px;
-    }
-    .enter-btn {
-      background: var(--accent);
-      color: var(--accent-text);
-      border: 0;
-      border-radius: 999px;
-      padding: 12px 28px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .enter-btn:hover { background: var(--accent-dark); }
-    .splash-theme-btn {
-      background: var(--pill-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 12px 18px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .social-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 4px;
-    }
-    .social-btn {
-      text-decoration: none;
-      background: var(--pill-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-    .social-btn:hover { background: var(--accent); color: var(--accent-text); }
-
-    .store-page {
-      display: none;
-      min-height: 100vh;
-      background:
-        linear-gradient(160deg, rgba(45, 106, 79, 0.72), rgba(27, 67, 50, 0.78)),
-        url("IMG_6730.png") repeat;
-      background-size: auto, 190px 190px;
-    }
-    html[data-theme="dark"] .store-page {
-      background:
-        linear-gradient(160deg, rgba(13, 40, 24, 0.84), rgba(20, 54, 36, 0.90)),
-        url("IMG_6730.png") repeat;
-      background-size: auto, 190px 190px;
-    }
-    .store-page.active { display: block; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--header-bg);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      cursor: pointer;
-    }
-    .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: contain; }
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .theme-btn, .home-btn, .orders-btn {
-      background: var(--pill-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .cart-btn {
-      background: var(--accent);
-      color: var(--accent-text);
-      border: 0;
-      border-radius: 999px;
-      padding: 8px 15px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    main { max-width: 1040px; margin: 0 auto; padding: 20px 16px 64px; }
-    .toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--soft-shadow);
-    }
-    .toolbar-top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .toolbar-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
-    .filter-btn {
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-    .search-input {
-      min-width: 210px;
-      flex: 1;
-      max-width: 300px;
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.86rem;
-      font-family: inherit;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--soft-shadow);
-    }
-    .img-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      min-height: 215px;
-      background: var(--pill-bg);
-      padding: 8px;
-    }
-    .img-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 14px;
-      display: block;
-    }
-    .color-swatch {
-      width: 100%;
-      height: 100%;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 16px;
-      text-align: center;
-      color: #1c1917;
-      border: 1px solid var(--border);
-    }
-    .color-swatch strong {
-      font-size: 1.05rem;
-      background: rgba(255, 255, 255, 0.72);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .color-swatch small {
-      font-size: 0.78rem;
-      font-weight: 700;
-      opacity: 0.85;
-    }
-    .badge-tag {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      z-index: 2;
-    }
-    .card-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-    .promo-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      width: fit-content;
-      background: linear-gradient(135deg, #b91c1c, #ea580c);
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.75rem;
-      font-weight: 800;
-    }
-    .title { font-weight: 800; font-size: 1rem; }
-    .sizes { display: flex; gap: 6px; flex-wrap: wrap; }
-    .size-btn {
-      flex: 1;
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .size-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-    .old-price {
-      text-decoration: line-through;
-      opacity: 0.7;
-      font-size: 0.8em;
-      margin-inline-end: 4px;
-    }
-    .add-btn {
-      margin-top: auto;
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 11px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .add-btn:hover { background: var(--accent-dark); }
-
-    .drawer {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.52);
-      display: none;
-      justify-content: flex-end;
-      z-index: 50;
-    }
-    .drawer.open { display: flex; }
-    .drawer-panel {
-      width: min(430px, 100%);
-      background: var(--card);
-      color: var(--text);
-      height: 100%;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-    }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      gap: 8px;
-      font-size: 0.9rem;
-    }
-    .qty-controls { display: inline-flex; align-items: center; gap: 6px; }
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      color: var(--text);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .qty-val { min-width: 18px; text-align: center; font-weight: 700; }
-    .remove-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-    .coupon-box { display: flex; gap: 6px; }
-    .coupon-box input {
-      flex: 1;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      background: var(--pill-bg);
-      color: var(--text);
-      font-family: inherit;
-      text-transform: uppercase;
-    }
-    .coupon-btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 8px 13px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .coupon-msg, .form-note { font-size: 0.82rem; color: var(--muted); min-height: 16px; }
-    .totals-box {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      font-size: 0.94rem;
-    }
-    .totals-row { display: flex; justify-content: space-between; }
-    .totals-final { font-weight: 800; font-size: 1.06rem; }
-    .checkout-form {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-    .checkout-form label { font-size: 0.84rem; font-weight: 700; }
-    .checkout-form input,
-    .checkout-form textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      background: var(--pill-bg);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-    .checkout-form textarea { min-height: 70px; resize: vertical; }
-    .checkout-btn {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .receipt-card, .order-history-card {
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.88rem;
-    }
-    .receipt-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-    .secondary-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .wa-btn {
-      background: #25D366;
-      color: #ffffff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      text-decoration: none;
-      text-align: center;
-      width: 100%;
-    }
+    :root { --bg:#eef5f0; --card:rgba(255,253,250,.96); --text:#1c1917; --muted:#57534e; --accent:#1c1917; --accent-dark:#292524; --accent-text:#fff; --border:rgba(28,25,23,.12); --pill-bg:#efe9e0; --header-bg:rgba(242,249,244,.92); --soft-shadow:0 12px 28px rgba(28,25,23,.08); }
+    html[data-theme="dark"] { --bg:#0d2818; --card:rgba(27,24,22,.96); --text:#f5f1ec; --muted:#b6aea7; --accent:#f5f1ec; --accent-dark:#e2dad0; --accent-text:#1c1917; --border:rgba(255,255,255,.14); --pill-bg:#262220; --header-bg:rgba(13,40,24,.92); --soft-shadow:0 14px 32px rgba(0,0,0,.35); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .splash { min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:28px 18px; background:linear-gradient(rgba(20,17,15,.28),rgba(20,17,15,.38)),url("IMG_6730.png") center/cover fixed no-repeat; }
+    .splash-content { max-width:470px; width:100%; display:flex; flex-direction:column; align-items:center; gap:12px; padding:28px 22px; border-radius:28px; background:var(--card); border:1px solid var(--border); box-shadow:var(--soft-shadow); }
+    .splash-logo { width:min(190px,56vw); max-height:170px; object-fit:contain; border-radius:18px; }
+    .splash h1 { margin:0; font-size:1.9rem; }
+    .splash-lead { margin:0; font-weight:700; }
+    .splash-sub { margin:0; color:var(--muted); font-size:.9rem; }
+    .splash-badges { display:flex; flex-direction:column; gap:4px; width:100%; font-size:.88rem; color:var(--muted); }
+    .splash-actions, .social-links { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+    .enter-btn { background:var(--accent); color:var(--accent-text); border:0; border-radius:999px; padding:12px 28px; font-weight:800; cursor:pointer; }
+    .splash-theme-btn, .social-btn, .theme-btn, .home-btn, .orders-btn { background:var(--pill-bg); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:8px 14px; font-weight:700; font-size:.85rem; text-decoration:none; cursor:pointer; }
+    .store-page { display:none; min-height:100vh; background:linear-gradient(160deg,rgba(45,106,79,.72),rgba(27,67,50,.78)),url("IMG_6730.png") repeat; background-size:auto,190px 190px; }
+    html[data-theme="dark"] .store-page { background:linear-gradient(160deg,rgba(13,40,24,.84),rgba(20,54,36,.90)),url("IMG_6730.png") repeat; background-size:auto,190px 190px; }
+    .store-page.active { display:block; }
+    header { position:sticky; top:0; z-index:10; background:var(--header-bg); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; cursor:pointer; }
+    .brand img { width:42px; height:42px; border-radius:10px; object-fit:contain; }
+    .header-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .cart-btn { background:var(--accent); color:var(--accent-text); border:0; border-radius:999px; padding:8px 15px; font-weight:700; cursor:pointer; }
+    main { max-width:1040px; margin:0 auto; padding:20px 16px 64px; }
+    .toolbar { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:12px 14px; margin-bottom:18px; display:flex; flex-direction:column; gap:10px; box-shadow:var(--soft-shadow); }
+    .toolbar-top, .toolbar-controls { display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; align-items:center; font-size:.88rem; color:var(--muted); }
+    .filters { display:flex; gap:6px; flex-wrap:wrap; }
+    .filter-btn { border:1px solid var(--border); background:var(--pill-bg); color:var(--text); border-radius:999px; padding:6px 12px; font-size:.82rem; font-weight:700; cursor:pointer; }
+    .filter-btn.active { background:var(--accent); color:var(--accent-text); }
+    .search-input { min-width:210px; flex:1; max-width:300px; border:1px solid var(--border); background:var(--pill-bg); color:var(--text); border-radius:999px; padding:7px 14px; font-family:inherit; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--soft-shadow); }
+    .card.is-soldout { opacity:.72; }
+    .img-frame { position:relative; width:100%; aspect-ratio:1/1; background:var(--pill-bg); padding:8px; }
+    .img-frame img { width:100%; height:100%; object-fit:cover; border-radius:14px; display:block; }
+    .color-swatch { width:100%; height:100%; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px; text-align:center; color:#1c1917; border:1px solid var(--border); }
+    .color-swatch strong { background:rgba(255,255,255,.72); padding:4px 12px; border-radius:999px; }
+    .badge-tag, .soldout-badge { position:absolute; top:16px; border-radius:999px; padding:3px 10px; font-size:.74rem; font-weight:800; z-index:2; }
+    .badge-tag { right:16px; background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .soldout-badge { left:16px; background:#991b1b; color:#fff; }
+    .card-body { padding:14px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .promo-pill { display:inline-flex; width:fit-content; background:linear-gradient(135deg,#b91c1c,#ea580c); color:#fff; border-radius:999px; padding:3px 10px; font-size:.75rem; font-weight:800; }
+    .title { font-weight:800; }
+    .sizes { display:flex; gap:6px; flex-wrap:wrap; }
+    .size-btn { flex:1; border:1px solid var(--border); background:var(--pill-bg); color:var(--text); border-radius:10px; padding:7px 8px; font-size:.82rem; font-weight:700; cursor:pointer; }
+    .size-btn.active { background:var(--accent); color:var(--accent-text); }
+    .old-price { text-decoration:line-through; opacity:.7; font-size:.8em; margin-inline-end:4px; }
+    .add-btn { margin-top:auto; width:100%; border:0; border-radius:12px; padding:11px; background:var(--accent); color:var(--accent-text); font-weight:800; cursor:pointer; }
+    .size-btn:disabled, .add-btn:disabled { opacity:.55; cursor:not-allowed; }
+    .drawer { position:fixed; inset:0; background:rgba(0,0,0,.52); display:none; justify-content:flex-end; z-index:50; }
+    .drawer.open { display:flex; }
+    .drawer-panel { width:min(430px,100%); background:var(--card); color:var(--text); height:100%; padding:20px; display:flex; flex-direction:column; gap:12px; overflow-y:auto; }
+    .cart-item { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px; gap:8px; }
+    .qty-controls { display:inline-flex; align-items:center; gap:6px; }
+    .qty-btn { width:26px; height:26px; border-radius:8px; border:1px solid var(--border); background:var(--pill-bg); color:var(--text); font-weight:800; cursor:pointer; }
+    .remove-btn { border:0; background:transparent; color:var(--muted); cursor:pointer; text-decoration:underline; }
+    .coupon-box { display:flex; gap:6px; }
+    .coupon-box input { flex:1; border:1px solid var(--border); border-radius:10px; padding:8px 10px; background:var(--pill-bg); color:var(--text); text-transform:uppercase; }
+    .coupon-btn, .checkout-btn { border:0; border-radius:10px; padding:10px 13px; background:var(--accent); color:var(--accent-text); font-weight:800; cursor:pointer; }
+    .totals-box, .checkout-form { display:flex; flex-direction:column; gap:8px; padding-top:8px; border-top:1px solid var(--border); }
+    .totals-row { display:flex; justify-content:space-between; }
+    .totals-final { font-weight:800; font-size:1.06rem; }
+    .checkout-form input, .checkout-form textarea { width:100%; border:1px solid var(--border); border-radius:10px; padding:9px 11px; background:var(--pill-bg); color:var(--text); font-family:inherit; }
+    .receipt-card, .order-history-card { border:1px solid var(--border); background:var(--pill-bg); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:6px; }
+    .receipt-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .secondary-btn { border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:8px 12px; font-weight:700; cursor:pointer; }
+    .wa-btn { background:#25D366; color:#fff; border-radius:10px; padding:10px 14px; font-weight:800; text-decoration:none; text-align:center; width:100%; }
   </style>
 </head>
 <body>
@@ -526,28 +80,21 @@
       <h1>Crunch N More</h1>
       <p class="splash-lead">أول علامة سودانية للفواكه المجففة</p>
       <p class="splash-sub">Freeze-Dried Fruit | طبيعي 100%</p>
-      <div class="splash-badges">
-        <span>🍓 طبيعية 100% – مرخصة</span>
-        <span>🚚 توصيل: الإمارات، الخليج، مصر</span>
-      </div>
+      <div class="splash-badges"><span>🍓 طبيعية 100% – مرخصة</span><span>🚚 توصيل: الإمارات، الخليج، مصر</span></div>
       <div class="splash-actions">
         <button class="enter-btn" id="enterStore" type="button">تصفح المنتجات</button>
         <button class="splash-theme-btn" id="splashThemeToggle" type="button">🌙 ليلي</button>
       </div>
-      <div class="social-links" aria-label="حسابات التواصل الاجتماعي">
+      <div class="social-links">
         <a class="social-btn" id="igLink" href="https://www.instagram.com/crunch.n.more?jplx=NjZ5d29qOXRoZjg2&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a class="social-btn" id="ttLink" href="https://www.tiktok.com/@crunch.n.more" target="_blank" rel="noopener noreferrer">TikTok</a>
         <a class="social-btn" id="fbLink" href="https://www.facebook.com/share/1KpepEUy8M/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
       </div>
     </div>
   </section>
-
   <div class="store-page" id="storePage">
     <header>
-      <div class="brand" id="backHome">
-        <img src="IMG_5962.jpeg" alt="Crunch N More" onerror="this.style.display='none'" />
-        <span>Crunch N More</span>
-      </div>
+      <div class="brand" id="backHome"><img src="IMG_5962.jpeg" alt="Crunch N More" onerror="this.style.display='none'" /><span>Crunch N More</span></div>
       <div class="header-actions">
         <button class="home-btn" id="homeBtn" type="button">الرئيسية</button>
         <button class="orders-btn" id="openOrdersDrawer" type="button">طلباتي (<span id="ordersCount">0</span>)</button>
@@ -555,13 +102,9 @@
         <button class="cart-btn" id="openCart" type="button">السلة (<span id="cartCount">0</span>)</button>
       </div>
     </header>
-
     <main>
       <div class="toolbar">
-        <div class="toolbar-top">
-          <span>🍓 طبيعية 100% – مرخصة</span>
-          <span>🌍 الشحن: الإمارات العربية المتحدة ودول مجلس التعاون الخليجي ومصر</span>
-        </div>
+        <div class="toolbar-top"><span>🍓 طبيعية 100% – مرخصة</span><span>🌍 الشحن: الإمارات، الخليج، مصر</span></div>
         <div class="toolbar-controls">
           <div class="filters" id="categoryFilters">
             <button type="button" class="filter-btn active" data-cat="all">الكل</button>
@@ -575,366 +118,104 @@
       <section class="grid" id="productsGrid"></section>
     </main>
   </div>
-
-  <div class="drawer" id="cartDrawer">
-    <div class="drawer-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="margin:0;font-size:1.1rem;">سلة الطلب</h2>
-        <button id="closeCart" type="button" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;">✕</button>
-      </div>
-      <div id="cartItems"></div>
-      <div>
-        <div class="coupon-box">
-          <input id="couponInput" type="text" placeholder="كود الخصم (مثال: CRUNCH10)" />
-          <button class="coupon-btn" id="applyCouponBtn" type="button">تطبيق</button>
-        </div>
-        <div class="coupon-msg" id="couponMsg"></div>
-      </div>
-      <div class="totals-box">
-        <div class="totals-row"><span>المجموع الفرعي:</span><span><strong id="cartSubtotal">0</strong> EGP</span></div>
-        <div class="totals-row" id="discountRow" style="display:none;"><span>الخصم (<span id="appliedCodeLabel"></span>):</span><span>-<strong id="cartDiscount">0</strong> EGP</span></div>
-        <div class="totals-row totals-final"><span>الإجمالي النهائي:</span><span><span id="cartTotal">0</span> EGP</span></div>
-      </div>
-      <form class="checkout-form" id="checkoutForm">
-        <div><label for="customerName">الاسم *</label><input id="customerName" type="text" required placeholder="الاسم الثلاثي" /></div>
-        <div><label for="customerAddress">العنوان *</label><textarea id="customerAddress" required placeholder="الدولة، المدينة، المنطقة، الشارع"></textarea></div>
-        <div><label for="customerPhone">رقم الهاتف *</label><input id="customerPhone" type="tel" required placeholder="رقم الواتساب أو الجوال" /></div>
-        <div><label for="backupPhone">رقم احتياطي</label><input id="backupPhone" type="tel" placeholder="اختياري" /></div>
-        <div class="form-note" id="formNote"></div>
-        <button class="checkout-btn" id="checkoutBtn" type="submit">تأكيد وإرسال الطلب</button>
-      </form>
-      <div id="receiptBox" style="display:none;" class="receipt-card"></div>
+  <div class="drawer" id="cartDrawer"><div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><h2 style="margin:0;font-size:1.1rem;">سلة الطلب</h2><button id="closeCart" type="button" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;">✕</button></div>
+    <div id="cartItems"></div>
+    <div><div class="coupon-box"><input id="couponInput" type="text" placeholder="كود الخصم (CRUNCH10)" /><button class="coupon-btn" id="applyCouponBtn" type="button">تطبيق</button></div><div class="coupon-msg" id="couponMsg"></div></div>
+    <div class="totals-box">
+      <div class="totals-row"><span>المجموع الفرعي:</span><span><strong id="cartSubtotal">0</strong> EGP</span></div>
+      <div class="totals-row" id="discountRow" style="display:none;"><span>الخصم (<span id="appliedCodeLabel"></span>):</span><span>-<strong id="cartDiscount">0</strong> EGP</span></div>
+      <div class="totals-row totals-final"><span>الإجمالي النهائي:</span><span><span id="cartTotal">0</span> EGP</span></div>
     </div>
-  </div>
-
-  <div class="drawer" id="ordersDrawer">
-    <div class="drawer-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="margin:0;font-size:1.1rem;">سجل الطلبات</h2>
-        <button id="closeOrdersDrawer" type="button" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;">✕</button>
-      </div>
-      <div id="ordersList" style="display:flex;flex-direction:column;gap:10px;"></div>
-    </div>
-  </div>
-
+    <form class="checkout-form" id="checkoutForm">
+      <input id="customerName" type="text" required placeholder="الاسم الثلاثي *" />
+      <textarea id="customerAddress" required placeholder="الدولة، المدينة، المنطقة، الشارع *"></textarea>
+      <input id="customerPhone" type="tel" required placeholder="رقم الهاتف / واتساب *" />
+      <input id="backupPhone" type="tel" placeholder="رقم احتياطي (اختياري)" />
+      <div class="form-note" id="formNote"></div>
+      <button class="checkout-btn" id="checkoutBtn" type="submit">تأكيد وإرسال الطلب</button>
+    </form>
+    <div id="receiptBox" style="display:none;" class="receipt-card"></div>
+  </div></div>
+  <div class="drawer" id="ordersDrawer"><div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><h2 style="margin:0;font-size:1.1rem;">سجل الطلبات</h2><button id="closeOrdersDrawer" type="button" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;">✕</button></div>
+    <div id="ordersList" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </div></div>
   <script>
-    const FORMSPREE_ENDPOINT = "";
-    const WHATSAPP_NUMBER = "";
-    const COUPONS = { CRUNCH10: { type: "percent", value: 10 }, HALA50: { type: "fixed", value: 50 } };
-
-    const SOCIAL_LINKS = {
-      instagram: "https://www.instagram.com/crunch.n.more?jplx=NjZ5d29qOXRoZjg2&utm_source=qr",
-      tiktok: "https://www.tiktok.com/@crunch.n.more",
-      facebook: "https://www.facebook.com/share/1KpepEUy8M/?mibextid=wwXIfr"
-    };
-    document.getElementById("igLink").href = SOCIAL_LINKS.instagram;
-    document.getElementById("ttLink").href = SOCIAL_LINKS.tiktok;
-    document.getElementById("fbLink").href = SOCIAL_LINKS.facebook;
-
-    const splashPage = document.getElementById("splashPage");
-    const storePage = document.getElementById("storePage");
-    const themeToggle = document.getElementById("themeToggle");
-    const splashThemeToggle = document.getElementById("splashThemeToggle");
-
-    function openStore() { splashPage.style.display = "none"; storePage.classList.add("active"); window.scrollTo({ top: 0, behavior: "instant" }); }
-    function openHome() { storePage.classList.remove("active"); splashPage.style.display = "flex"; window.scrollTo({ top: 0, behavior: "instant" }); }
-
-    document.getElementById("enterStore").addEventListener("click", openStore);
-    document.getElementById("homeBtn").addEventListener("click", openHome);
-    document.getElementById("backHome").addEventListener("click", openHome);
-
-    function applyTheme(mode) {
-      document.documentElement.setAttribute("data-theme", mode);
-      localStorage.setItem("cnm_theme", mode);
-      const label = mode === "dark" ? "☀️ نهاري" : "🌙 ليلي";
-      themeToggle.textContent = label;
-      splashThemeToggle.textContent = label;
-    }
-    applyTheme(localStorage.getItem("cnm_theme") || "light");
-    function toggleTheme() { applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); }
-    themeToggle.addEventListener("click", toggleTheme);
-    splashThemeToggle.addEventListener("click", toggleTheme);
-
+    const FORMSPREE_ENDPOINT = ""; const WHATSAPP_NUMBER = "";
+    const COUPONS = { CRUNCH10:{type:"percent",value:10}, HALA50:{type:"fixed",value:50} };
+    const splashPage = document.getElementById("splashPage"), storePage = document.getElementById("storePage");
+    const themeToggle = document.getElementById("themeToggle"), splashThemeToggle = document.getElementById("splashThemeToggle");
+    function openStore(){ splashPage.style.display="none"; storePage.classList.add("active"); window.scrollTo({top:0,behavior:"instant"}); }
+    function openHome(){ storePage.classList.remove("active"); splashPage.style.display="flex"; window.scrollTo({top:0,behavior:"instant"}); }
+    document.getElementById("enterStore").addEventListener("click",openStore);
+    document.getElementById("homeBtn").addEventListener("click",openHome);
+    document.getElementById("backHome").addEventListener("click",openHome);
+    function applyTheme(m){ document.documentElement.setAttribute("data-theme",m); localStorage.setItem("cnm_theme",m); const t=m==="dark"?"☀️ نهاري":"🌙 ليلي"; themeToggle.textContent=t; splashThemeToggle.textContent=t; }
+    applyTheme(localStorage.getItem("cnm_theme")||"light");
+    function toggleTheme(){ applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"); }
+    themeToggle.addEventListener("click",toggleTheme); splashThemeToggle.addEventListener("click",toggleTheme);
     const PRODUCTS = [
-      { id: 1, name: "فراولة بالشوكولاتة البيضاء 🍓", cat: "special", tag: "شوكولاتة", image: "white-choc-strawberry.png", swatchColor: "#efe6dc", prices: { M: 450, L: 800 } },
-      { id: 2, name: "باكج مكس وتفاح أخضر بالشطة 🍏", cat: "mix", tag: "باكج", promo: "عرض التوفير الكبير 🔥🚀", oldPrice: 900, image: "-green-apple-chili.png", prices: { PKG: 700 } },
-      { id: 3, name: "آيسكريم 🍨", cat: "special", tag: "مميز", image: "icecream.jpeg.png", prices: { M: 350 } },
-      { id: 4, name: "أناناس 🍍", cat: "fruit", tag: "طبيعي", image: "pineapple.png", prices: { M: 450, L: 800 } },
-      { id: 5, name: "مكس كيوي وفراولة 🥝🍓", cat: "mix", tag: "مكس", image: "kiwi-strawberry.png", prices: { M: 450, L: 800 } },
-      { id: 6, name: "كيوي 🥝", cat: "fruit", tag: "طبيعي", image: "kiwi.png", prices: { M: 450, L: 800 } },
-      { id: 7, name: "موز وفراولة 🍌🍓", cat: "mix", tag: "مكس", image: "banana-strawberry.png", prices: { M: 450, L: 800 } },
-      { id: 8, name: "موز 🍌", cat: "fruit", tag: "طبيعي", image: "banana.png", prices: { M: 350, L: 600 } },
-      { id: 9, name: "فراولة حامضة 🍓", cat: "fruit", tag: "طبيعي", image: "strawberry.png", swatchColor: "#e88d9c", prices: { M: 450, L: 800 } },
-      { id: 10, name: "مانجو 🥭", cat: "fruit", tag: "طبيعي", image: "mango.png", prices: { M: 450, L: 800 } },
-      { id: 11, name: "أناناس وفراولة 🍍🍓", cat: "mix", tag: "مكس", image: "pineapple-strawberry.png", prices: { M: 450, L: 800 } },
-      { id: 12, name: "باكج 1 (أناناس وفراولة ومكس 3 أنواع) 🍍🍓🥗", cat: "mix", tag: "باكج", promo: "عرض التوفير الكبير 🔥🚀", oldPrice: 1350, image: "mix-fruits-1.png", prices: { PKG: 1050 } },
-      { id: 13, name: "باكج 2 (فراولة ومشكل) 🍓🥗", cat: "mix", tag: "باكج", promo: "عرض التوفير الكبير 🔥🚀", oldPrice: 900, image: "mix-fruits-2.png", prices: { PKG: 700 } },
-      { id: 14, name: "أناناس وفراولة (2) 🍍🍓", cat: "mix", tag: "مكس", image: "pineapple-strawberry-2.png", prices: { M: 450, L: 800 } },
-      { id: 15, name: "مانجو سبايسي 🥭🌶️", cat: "special", tag: "سبايسي", image: "mango-spicy.png", prices: { M: 450, L: 800 } },
-      { id: 16, name: "باكج 3 (مكس + مانجو سبايسي) 🥗🌶️", cat: "mix", tag: "باكج", promo: "عرض التوفير الكبير 🔥🚀", oldPrice: 900, image: "mix-mango-spicy.png", prices: { PKG: 700 } },
-      { id: 17, name: "تفاح أحمر 🍎", cat: "fruit", tag: "طبيعي", image: "apple.png", prices: { M: 400, L: 750 } },
-      { id: 18, name: "مكس فواكه مشكل 🥗", cat: "mix", tag: "مكس", image: "mix-fruits.png", prices: { M: 450, L: 800 } },
-      { id: 19, name: "فراولة بالسكر 🍓", cat: "special", tag: "بالسكر", image: "strawberry-sugar.png", swatchColor: "#f7d4de", prices: { M: 450, L: 800 } },
-      { id: 20, name: "تفاح سبايسي 🍎🌶️", cat: "special", tag: "سبايسي", image: "spicy-apple.png", swatchColor: "#e6a397", prices: { M: 450, L: 800 } }
+      {id:1,name:"فراولة بالشوكولاتة البيضاء 🍓",cat:"special",tag:"شوكولاتة",image:"white-choc-strawberry.png",swatchColor:"#efe6dc",prices:{M:450,L:800}},
+      {id:2,name:"باكج مكس وتفاح أخضر بالشطة 🍏",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,image:"-green-apple-chili.png",prices:{PKG:700}},
+      {id:3,name:"آيسكريم 🍨",cat:"special",tag:"مميز",soldOut:true,image:"icecream.jpeg.png",prices:{M:350}},
+      {id:4,name:"أناناس 🍍",cat:"fruit",tag:"طبيعي",image:"pineapple.png",prices:{M:450,L:800}},
+      {id:5,name:"مكس كيوي وفراولة 🥝🍓",cat:"mix",tag:"مكس",image:"kiwi-strawberry.png",prices:{M:450,L:800}},
+      {id:6,name:"كيوي 🥝",cat:"fruit",tag:"طبيعي",soldOut:true,image:"kiwi.png",prices:{M:450,L:800}},
+      {id:7,name:"موز وفراولة 🍌🍓",cat:"mix",tag:"مكس",image:"banana-strawberry.png",prices:{M:450,L:800}},
+      {id:8,name:"موز 🍌",cat:"fruit",tag:"طبيعي",image:"banana.png",prices:{M:350,L:600}},
+      {id:9,name:"فراولة حامضة 🍓",cat:"fruit",tag:"طبيعي",image:"strawberry.png",swatchColor:"#e88d9c",prices:{M:450,L:800}},
+      {id:10,name:"مانجو 🥭",cat:"fruit",tag:"طبيعي",image:"mango.png",prices:{M:450,L:800}},
+      {id:11,name:"أناناس وفراولة 🍍🍓",cat:"mix",tag:"مكس",image:"pineapple-strawberry.png",prices:{M:450,L:800}},
+      {id:12,name:"باكج 1 (أناناس وفراولة ومكس 3 أنواع) 🍍🍓🥗",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:1350,image:"mix-fruits-1.png",prices:{PKG:1050}},
+      {id:13,name:"باكج 2 (فراولة ومشكل) 🍓🥗",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,image:"mix-fruits-2.png",prices:{PKG:700}},
+      {id:14,name:"أناناس وفراولة (2) 🍍🍓",cat:"mix",tag:"مكس",image:"pineapple-strawberry-2.png",prices:{M:450,L:800}},
+      {id:15,name:"مانجو سبايسي 🥭🌶️",cat:"special",tag:"سبايسي",soldOut:true,image:"mango-spicy.png",prices:{M:450,L:800}},
+      {id:16,name:"باكج 3 (مكس + مانجو سبايسي) 🥗🌶️",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,soldOut:true,image:"mix-mango-spicy.png",prices:{PKG:700}},
+      {id:17,name:"تفاح أحمر 🍎",cat:"fruit",tag:"طبيعي",image:"apple.png",prices:{M:400,L:750}},
+      {id:18,name:"مكس فواكه مشكل 🥗",cat:"mix",tag:"مكس",image:"mix-fruits.png",prices:{M:450,L:800}},
+      {id:19,name:"فراولة بالسكر 🍓",cat:"special",tag:"بالسكر",image:"strawberry-sugar.png",swatchColor:"#f7d4de",prices:{M:450,L:800}},
+      {id:20,name:"تفاح سبايسي 🍎🌶️",cat:"special",tag:"سبايسي",image:"spicy-apple.png",swatchColor:"#e6a397",prices:{M:450,L:800}}
     ];
-
-    const selectedSize = {};
-    const cart = [];
-    let appliedCoupon = null;
-    let activeCat = "all";
-    let searchQuery = "";
+        const selectedSize = {}, cart = [];
+    let appliedCoupon = null, activeCat = "all", searchQuery = "";
     const grid = document.getElementById("productsGrid");
-
-    function loadOrders() { try { return JSON.parse(localStorage.getItem("cnm_orders") || "[]"); } catch { return []; } }
-    function saveOrders(orders) { localStorage.setItem("cnm_orders", JSON.stringify(orders)); renderOrdersDrawer(); }
-
-    function renderProducts() {
+    function loadOrders(){ try{return JSON.parse(localStorage.getItem("cnm_orders")||"[]");}catch{return[];} }
+    function saveOrders(o){ localStorage.setItem("cnm_orders",JSON.stringify(o)); renderOrdersDrawer(); }
+    function renderProducts(){
       grid.innerHTML = "";
-      const filtered = PRODUCTS.filter((p) => {
-        const matchCat = activeCat === "all" || p.cat === activeCat;
-        const matchQuery = !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchCat && matchQuery;
-      });
-
-      filtered.forEach((p) => {
-        const sizeKeys = Object.keys(p.prices);
-        if (!selectedSize[p.id]) selectedSize[p.id] = sizeKeys[0];
-
-        const mediaHtml = `
-          <img
-            src="${p.image}"
-            alt="${p.name}"
-            loading="lazy"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="color-swatch" style="display:none; background:${p.swatchColor || "#efe9e0"};">
-            <strong>${p.tag}</strong>
-            <small>تحققي من اسم ملف الصورة</small>
-          </div>
-        `;
-
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="img-frame">
-            <span class="badge-tag">${p.tag}</span>
-            ${mediaHtml}
-          </div>
-          <div class="card-body">
-            ${p.promo ? `<span class="promo-pill">${p.promo}</span>` : ""}
-            <div class="title">${p.name}</div>
-            <div class="sizes">
-              ${sizeKeys.map((k) => `
-                <button type="button" class="size-btn ${selectedSize[p.id] === k ? "active" : ""}" data-size="${k}">
-                  ${k === "PKG" ? "باكج" : k}:
-                  ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
-                  ${p.prices[k]} EGP
-                </button>
-              `).join("")}
-            </div>
-            <button type="button" class="add-btn">أضف للسلة</button>
-          </div>
-        `;
-
-        card.querySelectorAll(".size-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            selectedSize[p.id] = btn.dataset.size;
-            renderProducts();
-          });
-        });
-
-        card.querySelector(".add-btn").addEventListener("click", () => {
-          const size = selectedSize[p.id];
-          const price = p.prices[size];
-          const existing = cart.find((item) => item.id === p.id && item.size === size);
-          if (existing) existing.qty += 1;
-          else cart.push({ id: p.id, name: p.name, size, price, qty: 1 });
-          renderCart();
-        });
+      const filtered = PRODUCTS.filter(p => (activeCat==="all"||p.cat===activeCat) && (!searchQuery||p.name.toLowerCase().includes(searchQuery.toLowerCase()))).sort((a,b)=>Number(Boolean(a.soldOut))-Number(Boolean(b.soldOut)));
+      filtered.forEach(p => {
+        const keys = Object.keys(p.prices); if(!selectedSize[p.id]) selectedSize[p.id]=keys[0];
+        const card = document.createElement("article"); card.className = `card${p.soldOut?" is-soldout":""}`;
+        card.innerHTML = `<div class="img-frame"><span class="badge-tag">${p.tag}</span>${p.soldOut?`<span class="soldout-badge">نفد المخزون</span>`:""}<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="color-swatch" style="display:none;background:${p.swatchColor||"#efe9e0"};"><strong>${p.tag}</strong></div></div><div class="card-body">${p.promo?`<span class="promo-pill">${p.promo}</span>`:""}<div class="title">${p.name}</div><div class="sizes">${keys.map(k=>`<button type="button" class="size-btn ${selectedSize[p.id]===k?"active":""}" data-size="${k}" ${p.soldOut?"disabled":""}>${k==="PKG"?"باكج":k}: ${p.oldPrice?`<span class="old-price">${p.oldPrice}</span>`:""}${p.prices[k]} EGP</button>`).join("")}</div><button type="button" class="add-btn" ${p.soldOut?"disabled":""}>${p.soldOut?"نفد المخزون":"أضف للسلة"}</button></div>`;
+        card.querySelectorAll(".size-btn").forEach(b=>b.addEventListener("click",()=>{ if(p.soldOut)return; selectedSize[p.id]=b.dataset.size; renderProducts(); }));
+        card.querySelector(".add-btn").addEventListener("click",()=>{ if(p.soldOut)return; const s=selectedSize[p.id], pr=p.prices[s], ex=cart.find(i=>i.id===p.id&&i.size===s); if(ex)ex.qty+=1; else cart.push({id:p.id,name:p.name,size:s,price:pr,qty:1}); renderCart(); });
         grid.appendChild(card);
       });
     }
-
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        renderProducts();
-      });
-    });
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value.trim();
-      renderProducts();
-    });
-
-    function calculateTotals() {
-      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      let discount = 0;
-      if (appliedCoupon && subtotal > 0) {
-        discount = appliedCoupon.type === "percent" ? Math.round((subtotal * appliedCoupon.value) / 100) : Math.min(subtotal, appliedCoupon.value);
-      }
-      return { subtotal, discount, total: Math.max(0, subtotal - discount) };
+    document.querySelectorAll(".filter-btn").forEach(b=>b.addEventListener("click",()=>{ document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active"); activeCat=b.dataset.cat; renderProducts(); }));
+    document.getElementById("searchInput").addEventListener("input",e=>{ searchQuery=e.target.value.trim(); renderProducts(); });
+    function calculateTotals(){ const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0); const discount=appliedCoupon&&subtotal>0?(appliedCoupon.type==="percent"?Math.round(subtotal*appliedCoupon.value/100):Math.min(subtotal,appliedCoupon.value)):0; return {subtotal,discount,total:Math.max(0,subtotal-discount)}; }
+    function renderCart(){
+      document.getElementById("cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
+      const el = document.getElementById("cartItems"); el.innerHTML = cart.length?"":"<p style='color:var(--muted)'>السلة فارغة.</p>";
+      cart.forEach((item,i)=>{ const r=document.createElement("div"); r.className="cart-item"; r.innerHTML=`<div><strong>${item.name}</strong><br><small>${item.size} — ${item.price*item.qty} EGP</small></div><div class="qty-controls"><button class="qty-btn dec-btn" type="button">-</button><span>${item.qty}</span><button class="qty-btn inc-btn" type="button">+</button><button class="remove-btn" type="button">حذف</button></div>`; r.querySelector(".dec-btn").addEventListener("click",()=>{item.qty>1?item.qty--:cart.splice(i,1);renderCart();}); r.querySelector(".inc-btn").addEventListener("click",()=>{item.qty++;renderCart();}); r.querySelector(".remove-btn").addEventListener("click",()=>{cart.splice(i,1);renderCart();}); el.appendChild(r); });
+      const {subtotal,discount,total}=calculateTotals(); document.getElementById("cartSubtotal").textContent=subtotal; document.getElementById("cartDiscount").textContent=discount; document.getElementById("cartTotal").textContent=total;
+      const dr=document.getElementById("discountRow"); if(appliedCoupon&&discount>0){dr.style.display="flex";document.getElementById("appliedCodeLabel").textContent=appliedCoupon.code;}else dr.style.display="none";
     }
-
-    function renderCart() {
-      document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + item.qty, 0);
-      const itemsEl = document.getElementById("cartItems");
-      itemsEl.innerHTML = cart.length ? "" : "<p style='color:var(--muted)'>السلة فارغة.</p>";
-      cart.forEach((item, i) => {
-        const row = document.createElement("div");
-        row.className = "cart-item";
-        row.innerHTML = `
-          <div><strong>${item.name}</strong><br><small>${item.size} — ${item.price * item.qty} EGP</small></div>
-          <div class="qty-controls">
-            <button class="qty-btn dec-btn" type="button">-</button>
-            <span class="qty-val">${item.qty}</span>
-            <button class="qty-btn inc-btn" type="button">+</button>
-            <button class="remove-btn" type="button">حذف</button>
-          </div>
-        `;
-        row.querySelector(".dec-btn").addEventListener("click", () => { if (item.qty > 1) item.qty -= 1; else cart.splice(i, 1); renderCart(); });
-        row.querySelector(".inc-btn").addEventListener("click", () => { item.qty += 1; renderCart(); });
-        row.querySelector(".remove-btn").addEventListener("click", () => { cart.splice(i, 1); renderCart(); });
-        itemsEl.appendChild(row);
-      });
-      const { subtotal, discount, total } = calculateTotals();
-      document.getElementById("cartSubtotal").textContent = subtotal;
-      document.getElementById("cartDiscount").textContent = discount;
-      document.getElementById("cartTotal").textContent = total;
-      const discountRow = document.getElementById("discountRow");
-      if (appliedCoupon && discount > 0) {
-        discountRow.style.display = "flex";
-        document.getElementById("appliedCodeLabel").textContent = appliedCoupon.code;
-      } else discountRow.style.display = "none";
-    }
-
-    const couponInput = document.getElementById("couponInput");
-    const couponMsg = document.getElementById("couponMsg");
-    document.getElementById("applyCouponBtn").addEventListener("click", () => {
-      const code = couponInput.value.trim().toUpperCase();
-      if (!code) { appliedCoupon = null; couponMsg.textContent = "تم إزالة الكود."; renderCart(); return; }
-      const found = COUPONS[code];
-      if (!found) { appliedCoupon = null; couponMsg.textContent = "الكود غير صحيح."; renderCart(); return; }
-      appliedCoupon = { code, ...found };
-      couponMsg.textContent = found.type === "percent" ? `تم تطبيق خصم ${found.value}%` : `تم تطبيق خصم ${found.value} EGP`;
-      renderCart();
-    });
-
-    const cartDrawer = document.getElementById("cartDrawer");
-    const ordersDrawer = document.getElementById("ordersDrawer");
-    document.getElementById("openCart").addEventListener("click", () => cartDrawer.classList.add("open"));
-    document.getElementById("closeCart").addEventListener("click", () => cartDrawer.classList.remove("open"));
-    document.getElementById("openOrdersDrawer").addEventListener("click", () => { renderOrdersDrawer(); ordersDrawer.classList.add("open"); });
-    document.getElementById("closeOrdersDrawer").addEventListener("click", () => ordersDrawer.classList.remove("open"));
-
-    function buildOrderText(order) {
-      return [
-        `طلب جديد - Crunch N More (${order.id})`,
-        `التاريخ: ${order.createdAt}`,
-        ...order.items.map((c) => `- ${c.name} (${c.size}) × ${c.qty} = ${c.price * c.qty} EGP`),
-        `المجموع الفرعي: ${order.subtotal} EGP`,
-        ...(order.discount > 0 ? [`الخصم (${order.coupon}): -${order.discount} EGP`] : []),
-        `الإجمالي النهائي: ${order.total} EGP`,
-        `الاسم: ${order.customer.name}`,
-        `العنوان: ${order.customer.address}`,
-        `الرقم: ${order.customer.phone}`,
-        `رقم احتياطي: ${order.customer.backupPhone || "غير متوفر"}`
-      ].join("\n");
-    }
-
-    function renderReceipt(order, emailStatusText) {
-      const receiptBox = document.getElementById("receiptBox");
-      const plainText = buildOrderText(order);
-      const waUrl = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(plainText)}` : "";
-      receiptBox.innerHTML = `
-        <strong>تم تسجيل طلبك ✓</strong>
-        <div>رقم الطلب: <strong>${order.id}</strong></div>
-        ${emailStatusText ? `<div style="color:var(--muted);font-size:0.82rem;">${emailStatusText}</div>` : ""}
-        <div>${order.items.map((c) => `• ${c.name} (${c.size}) × ${c.qty}`).join("<br>")}</div>
-        <div><strong>الإجمالي: ${order.total} EGP</strong></div>
-        <div class="receipt-actions">
-          ${waUrl ? `<a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener noreferrer">إرسال عبر واتساب</a>` : ""}
-          <button type="button" class="secondary-btn" id="copyReceiptBtn">نسخ الفاتورة</button>
-          <button type="button" class="secondary-btn" id="printReceiptBtn">طباعة</button>
-        </div>
-      `;
-      receiptBox.style.display = "flex";
-      document.getElementById("copyReceiptBtn").addEventListener("click", () => navigator.clipboard?.writeText(plainText));
-      document.getElementById("printReceiptBtn").addEventListener("click", () => window.print());
-    }
-
-    function renderOrdersDrawer() {
-      const orders = loadOrders();
-      document.getElementById("ordersCount").textContent = orders.length;
-      const listEl = document.getElementById("ordersList");
-      listEl.innerHTML = orders.length ? orders.map((o) => `
-        <div class="order-history-card">
-          <div style="display:flex;justify-content:space-between;"><strong>${o.id}</strong><small>${o.createdAt}</small></div>
-          <div>${o.customer.name} — ${o.customer.phone}</div>
-          <div><strong>${o.total} EGP</strong></div>
-        </div>
-      `).join("") : "<p style='color:var(--muted)'>لا توجد طلبات مسجلة بعد.</p>";
-    }
-
-    const checkoutForm = document.getElementById("checkoutForm");
-    const checkoutBtn = document.getElementById("checkoutBtn");
-    const formNote = document.getElementById("formNote");
-
-    checkoutForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      formNote.textContent = "";
-      if (!cart.length) { formNote.textContent = "أضيفي منتجاً واحداً على الأقل للسلة."; return; }
-
-      const name = document.getElementById("customerName").value.trim();
-      const address = document.getElementById("customerAddress").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const backupPhone = document.getElementById("backupPhone").value.trim();
-      if (!name || !address || !phone) { formNote.textContent = "يرجى إكمال الحقول المطلوبة."; return; }
-
-      const { subtotal, discount, total } = calculateTotals();
-      const order = {
-        id: "CNM-" + Date.now().toString().slice(-6),
-        createdAt: new Date().toLocaleString("ar-EG"),
-        items: cart.map((c) => ({ ...c })),
-        coupon: discount > 0 ? appliedCoupon.code : null,
-        subtotal, discount, total,
-        customer: { name, address, phone, backupPhone }
-      };
-
-      checkoutBtn.disabled = true;
-      let emailStatusText = "أضيفي رابط Formspree لتفعيل الإرسال التلقائي للإيميل.";
-      if (FORMSPREE_ENDPOINT) {
-        try {
-          const res = await fetch(FORMSPREE_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ _subject: `طلب جديد ${order.id} - Crunch N More`, details: buildOrderText(order) })
-          });
-          emailStatusText = res.ok ? "تم إرسال الطلب إلى الإيميل بنجاح." : "تعذر الإرسال للإيميل؛ استخدمي واتساب.";
-        } catch {
-          emailStatusText = "تعذر الاتصال بالإيميل؛ استخدمي واتساب.";
-        }
-      }
-
-      const orders = loadOrders();
-      orders.unshift(order);
-      saveOrders(orders);
-
-      cart.length = 0;
-      appliedCoupon = null;
-      couponInput.value = "";
-      couponMsg.textContent = "";
-      checkoutForm.reset();
-      checkoutBtn.disabled = false;
-      renderCart();
-      renderReceipt(order, emailStatusText);
-    });
-
-    renderProducts();
-    renderCart();
-    renderOrdersDrawer();
+    const couponInput=document.getElementById("couponInput"), couponMsg=document.getElementById("couponMsg");
+    document.getElementById("applyCouponBtn").addEventListener("click",()=>{ const c=couponInput.value.trim().toUpperCase(); if(!c){appliedCoupon=null;couponMsg.textContent="تم إزالة الكود.";renderCart();return;} const f=COUPONS[c]; if(!f){appliedCoupon=null;couponMsg.textContent="الكود غير صحيح.";renderCart();return;} appliedCoupon={code:c,...f}; couponMsg.textContent=f.type==="percent"?`خصم ${f.value}%`:`خصم ${f.value} EGP`; renderCart(); });
+    const cartDrawer=document.getElementById("cartDrawer"), ordersDrawer=document.getElementById("ordersDrawer");
+    document.getElementById("openCart").addEventListener("click",()=>cartDrawer.classList.add("open"));
+    document.getElementById("closeCart").addEventListener("click",()=>cartDrawer.classList.remove("open"));
+    document.getElementById("openOrdersDrawer").addEventListener("click",()=>{renderOrdersDrawer();ordersDrawer.classList.add("open");});
+    document.getElementById("closeOrdersDrawer").addEventListener("click",()=>ordersDrawer.classList.remove("open"));
+    function buildOrderText(o){ return [`طلب جديد - Crunch N More (${o.id})`,o.createdAt,...o.items.map(c=>`- ${c.name} (${c.size}) × ${c.qty} = ${c.price*c.qty} EGP`),`الإجمالي: ${o.total} EGP`,`الاسم: ${o.customer.name}`,`العنوان: ${o.customer.address}`,`الرقم: ${o.customer.phone}`].join("\n"); }
+    function renderReceipt(o,msg){ const box=document.getElementById("receiptBox"), txt=buildOrderText(o), wa=WHATSAPP_NUMBER?`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(txt)}`:""; box.innerHTML=`<strong>تم تسجيل طلبك ✓</strong><div>رقم الطلب: <strong>${o.id}</strong></div>${msg?`<small>${msg}</small>`:""}<div><strong>الإجمالي: ${o.total} EGP</strong></div><div class="receipt-actions">${wa?`<a class="wa-btn" href="${wa}" target="_blank" rel="noopener noreferrer">إرسال عبر واتساب</a>`:""}<button type="button" class="secondary-btn" id="copyReceiptBtn">نسخ الفاتورة</button></div>`; box.style.display="flex"; document.getElementById("copyReceiptBtn").addEventListener("click",()=>navigator.clipboard?.writeText(txt)); }
+    function renderOrdersDrawer(){ const o=loadOrders(); document.getElementById("ordersCount").textContent=o.length; document.getElementById("ordersList").innerHTML=o.length?o.map(x=>`<div class="order-history-card"><strong>${x.id}</strong><small>${x.customer.name} — ${x.total} EGP</small></div>`).join(""):"<p style='color:var(--muted)'>لا توجد طلبات مسجلة بعد.</p>"; }
+    document.getElementById("checkoutForm").addEventListener("submit",async e=>{ e.preventDefault(); if(!cart.length){document.getElementById("formNote").textContent="أضيفي منتجاً للسلة.";return;} const {subtotal,discount,total}=calculateTotals(); const order={id:"CNM-"+Date.now().toString().slice(-6),createdAt:new Date().toLocaleString("ar-EG"),items:[...cart],coupon:discount>0?appliedCoupon.code:null,subtotal,discount,total,customer:{name:customerName.value.trim(),address:customerAddress.value.trim(),phone:customerPhone.value.trim(),backupPhone:backupPhone.value.trim()}}; let msg="أضيفي رابط Formspree لتفعيل الإيميل."; if(FORMSPREE_ENDPOINT){ try{const r=await fetch(FORMSPREE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({details:buildOrderText(order)})}); msg=r.ok?"تم الإرسال للإيميل.":"تعذر الإرسال للإيميل.";}catch{msg="تعذر الاتصال بالإيميل.";} } const orders=loadOrders(); orders.unshift(order); saveOrders(orders); cart.length=0; appliedCoupon=null; e.target.reset(); renderCart(); renderReceipt(order,msg); });
+    renderProducts(); renderCart(); renderOrdersDrawer();
   </script>
 </body>
 </html>
