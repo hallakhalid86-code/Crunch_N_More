@@ -176,6 +176,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
@@ -192,8 +193,8 @@
       object-fit: contain;
       background: transparent;
     }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .theme-btn, .home-btn {
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .theme-btn, .home-btn, .orders-btn {
       background: var(--pill-bg);
       color: var(--text);
       border: 1px solid var(--border);
@@ -297,7 +298,7 @@
     }
     .drawer.open { display: flex; }
     .drawer-panel {
-      width: min(420px, 100%);
+      width: min(430px, 100%);
       background: var(--card);
       backdrop-filter: blur(12px);
       color: var(--text);
@@ -317,6 +318,18 @@
       gap: 8px;
       font-size: 0.92rem;
     }
+    .qty-controls { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-val { min-width: 18px; text-align: center; font-weight: 700; }
     .remove-btn {
       border: 0;
       background: transparent;
@@ -325,6 +338,39 @@
       cursor: pointer;
       text-decoration: underline;
     }
+    .coupon-box { display: flex; gap: 6px; align-items: center; }
+    .coupon-box input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: var(--pill-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+    .coupon-btn {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .coupon-msg { font-size: 0.82rem; color: var(--muted); min-height: 16px; }
+    .totals-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .totals-row { display: flex; justify-content: space-between; }
+    .totals-final { font-weight: 800; font-size: 1.05rem; }
     .checkout-form {
       display: flex;
       flex-direction: column;
@@ -357,6 +403,34 @@
     }
     .checkout-btn:hover { background: var(--accent-dark); }
     .form-note { font-size: 0.82rem; color: var(--muted); min-height: 18px; }
+
+    .receipt-card, .order-history-card {
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+    .receipt-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    @media print {
+      header, .splash, .grid, .store-info, .drawer-panel > div:first-child,
+      .coupon-box, .coupon-msg, .checkout-form, .receipt-actions { display: none !important; }
+      .drawer { position: static; display: block !important; background: none !important; }
+      .drawer-panel { width: 100%; box-shadow: none; background: #fff; color: #000; }
+    }
   </style>
 </head>
 <body>
@@ -391,6 +465,7 @@
       </div>
       <div class="header-actions">
         <button class="home-btn" id="homeBtn" type="button">الرئيسية</button>
+        <button class="orders-btn" id="openOrdersDrawer" type="button">طلباتي (<span id="ordersCount">0</span>)</button>
         <button class="theme-btn" id="themeToggle" type="button">🌙 ليلي</button>
         <button class="cart-btn" id="openCart" type="button">السلة (<span id="cartCount">0</span>)</button>
       </div>
@@ -412,7 +487,29 @@
         <button id="closeCart" type="button" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;">✕</button>
       </div>
       <div id="cartItems"></div>
-      <div style="font-weight:800;font-size:1.05rem;">الإجمالي: <span id="cartTotal">0</span> EGP</div>
+
+      <div>
+        <div class="coupon-box">
+          <input id="couponInput" type="text" placeholder="كود الخصم (مثال: CRUNCH10)" />
+          <button class="coupon-btn" id="applyCouponBtn" type="button">تطبيق</button>
+        </div>
+        <div class="coupon-msg" id="couponMsg"></div>
+      </div>
+
+      <div class="totals-box">
+        <div class="totals-row">
+          <span>المجموع الفرعي:</span>
+          <span><strong id="cartSubtotal">0</strong> EGP</span>
+        </div>
+        <div class="totals-row" id="discountRow" style="display:none;">
+          <span>الخصم (<span id="appliedCodeLabel"></span>):</span>
+          <span>-<strong id="cartDiscount">0</strong> EGP</span>
+        </div>
+        <div class="totals-row totals-final">
+          <span>الإجمالي النهائي:</span>
+          <span><span id="cartTotal">0</span> EGP</span>
+        </div>
+      </div>
 
       <form class="checkout-form" id="checkoutForm">
         <div>
@@ -432,17 +529,33 @@
           <input id="backupPhone" type="tel" placeholder="اختياري" />
         </div>
         <div class="form-note" id="formNote"></div>
-        <button class="checkout-btn" id="checkoutBtn" type="submit">تأكيد الطلب</button>
+        <button class="checkout-btn" id="checkoutBtn" type="submit">إتمام الطلب داخل الموقع</button>
       </form>
+
+      <div id="receiptBox" style="display:none;" class="receipt-card"></div>
+    </div>
+  </div>
+
+  <div class="drawer" id="ordersDrawer">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;font-size:1.1rem;">سجل الطلبات</h2>
+        <button id="closeOrdersDrawer" type="button" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div id="ordersList" style="display:flex;flex-direction:column;gap:10px;"></div>
     </div>
   </div>
 
   <script>
-    const WHATSAPP_NUMBER_HERE = "";
     const SOCIAL_LINKS = {
       instagram: "https://www.instagram.com/crunch.n.more?jplx=NjZ5d29qOXRoZjg2&utm_source=qr",
       tiktok: "https://www.tiktok.com/@crunch.n.more",
       facebook: "https://www.facebook.com/share/1KpepEUy8M/?mibextid=wwXIfr"
+    };
+
+    const COUPONS = {
+      CRUNCH10: { type: "percent", value: 10 },
+      HALA50: { type: "fixed", value: 50 }
     };
 
     document.getElementById("igLink").href = SOCIAL_LINKS.instagram;
@@ -513,7 +626,21 @@
 
     const selectedSize = {};
     const cart = [];
+    let appliedCoupon = null;
     const grid = document.getElementById("productsGrid");
+
+    function loadOrders() {
+      try {
+        return JSON.parse(localStorage.getItem("cnm_orders") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem("cnm_orders", JSON.stringify(orders));
+      renderOrdersDrawer();
+    }
 
     PRODUCTS.forEach((p) => {
       const sizeKeys = Object.keys(p.prices);
@@ -546,40 +673,193 @@
 
       card.querySelector(".add-btn").addEventListener("click", () => {
         const size = selectedSize[p.id];
-        cart.push({ name: p.name, size, price: p.prices[size] });
+        const price = p.prices[size];
+        const existing = cart.find((item) => item.id === p.id && item.size === size);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id: p.id, name: p.name, size, price, qty: 1 });
+        }
         renderCart();
       });
 
       grid.appendChild(card);
     });
 
+    function calculateTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      let discount = 0;
+
+      if (appliedCoupon && subtotal > 0) {
+        if (appliedCoupon.type === "percent") {
+          discount = Math.round((subtotal * appliedCoupon.value) / 100);
+        } else if (appliedCoupon.type === "fixed") {
+          discount = Math.min(subtotal, appliedCoupon.value);
+        }
+      }
+
+      const total = Math.max(0, subtotal - discount);
+      return { subtotal, discount, total };
+    }
+
     function renderCart() {
-      document.getElementById("cartCount").textContent = cart.length;
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
       const itemsEl = document.getElementById("cartItems");
       itemsEl.innerHTML = cart.length ? "" : "<p style='color:var(--muted)'>السلة فارغة.</p>";
-      let total = 0;
 
       cart.forEach((item, i) => {
-        total += item.price;
         const row = document.createElement("div");
         row.className = "cart-item";
         row.innerHTML = `
-          <div><strong>${item.name}</strong><br><small>${item.size} — ${item.price} EGP</small></div>
-          <button class="remove-btn" type="button">حذف</button>
+          <div>
+            <strong>${item.name}</strong><br>
+            <small>${item.size} — ${item.price * item.qty} EGP</small>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn dec-btn" type="button" aria-label="تقليل الكمية">-</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn inc-btn" type="button" aria-label="زيادة الكمية">+</button>
+            <button class="remove-btn" type="button">حذف</button>
+          </div>
         `;
+
+        row.querySelector(".dec-btn").addEventListener("click", () => {
+          if (item.qty > 1) item.qty -= 1;
+          else cart.splice(i, 1);
+          renderCart();
+        });
+
+        row.querySelector(".inc-btn").addEventListener("click", () => {
+          item.qty += 1;
+          renderCart();
+        });
+
         row.querySelector(".remove-btn").addEventListener("click", () => {
           cart.splice(i, 1);
           renderCart();
         });
+
         itemsEl.appendChild(row);
       });
 
+      const { subtotal, discount, total } = calculateTotals();
+      document.getElementById("cartSubtotal").textContent = subtotal;
+      document.getElementById("cartDiscount").textContent = discount;
       document.getElementById("cartTotal").textContent = total;
+
+      const discountRow = document.getElementById("discountRow");
+      if (appliedCoupon && discount > 0) {
+        discountRow.style.display = "flex";
+        document.getElementById("appliedCodeLabel").textContent = appliedCoupon.code;
+      } else {
+        discountRow.style.display = "none";
+      }
     }
 
-    const drawer = document.getElementById("cartDrawer");
-    document.getElementById("openCart").addEventListener("click", () => drawer.classList.add("open"));
-    document.getElementById("closeCart").addEventListener("click", () => drawer.classList.remove("open"));
+    const couponInput = document.getElementById("couponInput");
+    const couponMsg = document.getElementById("couponMsg");
+
+    document.getElementById("applyCouponBtn").addEventListener("click", () => {
+      const code = couponInput.value.trim().toUpperCase();
+      if (!code) {
+        appliedCoupon = null;
+        couponMsg.textContent = "تم إزالة كود الخصم.";
+        renderCart();
+        return;
+      }
+      const found = COUPONS[code];
+      if (!found) {
+        appliedCoupon = null;
+        couponMsg.textContent = "كود الخصم غير صحيح.";
+        renderCart();
+        return;
+      }
+      appliedCoupon = { code, ...found };
+      couponMsg.textContent = found.type === "percent"
+        ? `تم تطبيق خصم ${found.value}% (${code})`
+        : `تم تطبيق خصم ${found.value} EGP (${code})`;
+      renderCart();
+    });
+
+    const cartDrawer = document.getElementById("cartDrawer");
+    const ordersDrawer = document.getElementById("ordersDrawer");
+    document.getElementById("openCart").addEventListener("click", () => cartDrawer.classList.add("open"));
+    document.getElementById("closeCart").addEventListener("click", () => cartDrawer.classList.remove("open"));
+    document.getElementById("openOrdersDrawer").addEventListener("click", () => {
+      renderOrdersDrawer();
+      ordersDrawer.classList.add("open");
+    });
+    document.getElementById("closeOrdersDrawer").addEventListener("click", () => ordersDrawer.classList.remove("open"));
+
+    function renderReceipt(order) {
+      const receiptBox = document.getElementById("receiptBox");
+      const itemsText = order.items.map((c) => `• ${c.name} (${c.size}) × ${c.qty} = ${c.price * c.qty} EGP`).join("<br>");
+      receiptBox.innerHTML = `
+        <strong>تم تأكيد طلبك داخل الموقع ✓</strong>
+        <div>رقم الطلب: <strong>${order.id}</strong></div>
+        <div>التاريخ: ${order.createdAt}</div>
+        <hr style="width:100%;border:0;border-top:1px solid var(--border);margin:4px 0;">
+        <div>${itemsText}</div>
+        <div>المجموع الفرعي: ${order.subtotal} EGP</div>
+        ${order.discount > 0 ? `<div>الخصم (${order.coupon}): -${order.discount} EGP</div>` : ""}
+        <div><strong>الإجمالي النهائي: ${order.total} EGP</strong></div>
+        <hr style="width:100%;border:0;border-top:1px solid var(--border);margin:4px 0;">
+        <div>الاسم: ${order.customer.name}</div>
+        <div>العنوان: ${order.customer.address}</div>
+        <div>الرقم: ${order.customer.phone}</div>
+        <div>رقم احتياطي: ${order.customer.backupPhone || "غير متوفر"}</div>
+        <div class="receipt-actions">
+          <button type="button" class="secondary-btn" id="copyReceiptBtn">نسخ الفاتورة</button>
+          <button type="button" class="secondary-btn" id="printReceiptBtn">طباعة</button>
+        </div>
+      `;
+      receiptBox.style.display = "flex";
+
+      const plainText = [
+        `طلب Crunch N More - ${order.id}`,
+        `التاريخ: ${order.createdAt}`,
+        ...order.items.map((c) => `- ${c.name} (${c.size}) × ${c.qty} = ${c.price * c.qty} EGP`),
+        `المجموع الفرعي: ${order.subtotal} EGP`,
+        ...(order.discount > 0 ? [`الخصم (${order.coupon}): -${order.discount} EGP`] : []),
+        `الإجمالي النهائي: ${order.total} EGP`,
+        `الاسم: ${order.customer.name}`,
+        `العنوان: ${order.customer.address}`,
+        `الرقم: ${order.customer.phone}`,
+        `رقم احتياطي: ${order.customer.backupPhone || "غير متوفر"}`
+      ].join("\n");
+
+      document.getElementById("copyReceiptBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(plainText);
+          formNote.textContent = "تم نسخ تفاصيل الطلب.";
+        } catch {
+          formNote.textContent = "تعذر النسخ التلقائي على هذا الجهاز.";
+        }
+      });
+      document.getElementById("printReceiptBtn").addEventListener("click", () => window.print());
+    }
+
+    function renderOrdersDrawer() {
+      const orders = loadOrders();
+      document.getElementById("ordersCount").textContent = orders.length;
+      const listEl = document.getElementById("ordersList");
+      if (!orders.length) {
+        listEl.innerHTML = "<p style='color:var(--muted)'>لا توجد طلبات مسجلة بعد.</p>";
+        return;
+      }
+      listEl.innerHTML = orders.map((o) => `
+        <div class="order-history-card">
+          <div style="display:flex;justify-content:space-between;">
+            <strong>${o.id}</strong>
+            <small>${o.createdAt}</small>
+          </div>
+          <div>العميل: ${o.customer.name} — ${o.customer.phone}</div>
+          <div>العنوان: ${o.customer.address}</div>
+          <div>عدد الأصناف: ${o.items.reduce((s, i) => s + i.qty, 0)} — <strong>${o.total} EGP</strong></div>
+        </div>
+      `).join("");
+    }
 
     const checkoutForm = document.getElementById("checkoutForm");
     const formNote = document.getElementById("formNote");
@@ -589,7 +869,7 @@
       formNote.textContent = "";
 
       if (!cart.length) {
-        formNote.textContent = "أضيفي منتجاً واحداً على الأقل للسلة قبل التأكيد.";
+        formNote.textContent = "أضيفي منتجاً واحداً على الأقل للسلة قبل إتمام الطلب.";
         return;
       }
 
@@ -603,29 +883,33 @@
         return;
       }
 
-      const lines = cart.map((c, idx) => `${idx + 1}. ${c.name} (${c.size}) - ${c.price} EGP`);
-      const total = cart.reduce((s, c) => s + c.price, 0);
-      const summary = [
-        "طلب جديد من Crunch N More",
-        "------------------------",
-        ...lines,
-        `الإجمالي: ${total} EGP`,
-        "------------------------",
-        `الاسم: ${name}`,
-        `العنوان: ${address}`,
-        `الرقم: ${phone}`,
-        `رقم احتياطي: ${backupPhone || "غير متوفر"}`
-      ].join("\n");
+      const { subtotal, discount, total } = calculateTotals();
+      const order = {
+        id: "CNM-" + Date.now().toString().slice(-6),
+        createdAt: new Date().toLocaleString("ar-EG"),
+        items: cart.map((c) => ({ ...c })),
+        coupon: discount > 0 ? appliedCoupon.code : null,
+        subtotal,
+        discount,
+        total,
+        customer: { name, address, phone, backupPhone }
+      };
 
-      if (!WHATSAPP_NUMBER_HERE) {
-        formNote.textContent = "تم تجهيز بيانات الطلب. أضيفي رقم الواتساب في WHATSAPP_NUMBER_HERE لتفعيل الإرسال المباشر.";
-        return;
-      }
+      const orders = loadOrders();
+      orders.unshift(order);
+      saveOrders(orders);
 
-      window.open(`https://wa.me/${WHATSAPP_NUMBER_HERE}?text=${encodeURIComponent(summary)}`, "_blank");
+      cart.length = 0;
+      appliedCoupon = null;
+      couponInput.value = "";
+      couponMsg.textContent = "";
+      checkoutForm.reset();
+      renderCart();
+      renderReceipt(order);
     });
 
     renderCart();
+    renderOrdersDrawer();
   </script>
 </body>
 </html>
