@@ -16,6 +16,7 @@
     .splash-lead { margin:0; font-weight:700; }
     .splash-sub { margin:0; color:var(--muted); font-size:.9rem; }
     .splash-badges { display:flex; flex-direction:column; gap:4px; width:100%; font-size:.88rem; color:var(--muted); }
+    .splash-promo { width:100%; padding:10px 14px; border-radius:16px; background:var(--pill-bg); border:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:.88rem; }
     .splash-actions, .social-links { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
     .enter-btn { background:var(--accent); color:var(--accent-text); border:0; border-radius:999px; padding:12px 28px; font-weight:800; cursor:pointer; }
     .splash-theme-btn, .social-btn, .theme-btn, .home-btn, .orders-btn { background:var(--pill-bg); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:8px 14px; font-weight:700; font-size:.85rem; text-decoration:none; cursor:pointer; }
@@ -81,6 +82,10 @@
       <p class="splash-lead">أول علامة سودانية للفواكه المجففة</p>
       <p class="splash-sub">Freeze-Dried Fruit | طبيعي 100%</p>
       <div class="splash-badges"><span>🍓 طبيعية 100% – مرخصة</span><span>🚚 توصيل: الإمارات، الخليج، مصر</span></div>
+      <div class="splash-promo">
+        <span>🎁 كود الخصم: <strong>CRUNCH20</strong> (خصم 20%)</span>
+        <button class="secondary-btn" id="copySplashCodeBtn" type="button">نسخ الكود</button>
+      </div>
       <div class="splash-actions">
         <button class="enter-btn" id="enterStore" type="button">تصفح المنتجات</button>
         <button class="splash-theme-btn" id="splashThemeToggle" type="button">🌙 ليلي</button>
@@ -162,6 +167,12 @@
     document.getElementById("enterStore").addEventListener("click",openStore);
     document.getElementById("homeBtn").addEventListener("click",openHome);
     document.getElementById("backHome").addEventListener("click",openHome);
+    const copySplashCodeBtn = document.getElementById("copySplashCodeBtn");
+    copySplashCodeBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard?.writeText("CRUNCH20"); } catch {}
+      copySplashCodeBtn.textContent = "تم النسخ ✓";
+      setTimeout(() => { copySplashCodeBtn.textContent = "نسخ الكود"; }, 1800);
+    });
     function applyTheme(m){ document.documentElement.setAttribute("data-theme",m); localStorage.setItem("cnm_theme",m); const t=m==="dark"?"☀️ نهاري":"🌙 ليلي"; themeToggle.textContent=t; splashThemeToggle.textContent=t; }
     applyTheme(localStorage.getItem("cnm_theme")||"light");
     function toggleTheme(){ applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"); }
