@@ -36,7 +36,7 @@
     .search-input { min-width:210px; flex:1; max-width:300px; border:1px solid var(--border); background:var(--pill-bg); color:var(--text); border-radius:999px; padding:7px 14px; font-family:inherit; }
     .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:18px; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--soft-shadow); }
-    .card.is-soldout { opacity:.72; }
+    .card.is-soldout { opacity:.65; }
     .img-frame { position:relative; width:100%; aspect-ratio:1/1; background:var(--pill-bg); padding:8px; }
     .img-frame img { width:100%; height:100%; object-fit:cover; border-radius:14px; display:block; }
     .color-swatch { width:100%; height:100%; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px; text-align:center; color:#1c1917; border:1px solid var(--border); }
@@ -187,7 +187,9 @@
       const filtered = PRODUCTS.filter(p => (activeCat==="all"||p.cat===activeCat) && (!searchQuery||p.name.toLowerCase().includes(searchQuery.toLowerCase()))).sort((a,b)=>Number(Boolean(a.soldOut))-Number(Boolean(b.soldOut)));
       filtered.forEach(p => {
         const keys = Object.keys(p.prices); if(!selectedSize[p.id]) selectedSize[p.id]=keys[0];
-        const card = document.createElement("article"); card.className = `card${p.soldOut?" is-soldout":""}`;
+        const card = document.createElement("article");
+        card.className = `card${p.soldOut?" is-soldout":""}`;
+        card.style.opacity = p.soldOut ? "0.65" : "1";
         card.innerHTML = `<div class="img-frame"><span class="badge-tag">${p.tag}</span>${p.soldOut?`<span class="soldout-badge">نفد المخزون</span>`:""}<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="color-swatch" style="display:none;background:${p.swatchColor||"#efe9e0"};"><strong>${p.tag}</strong></div></div><div class="card-body">${p.promo?`<span class="promo-pill">${p.promo}</span>`:""}<div class="title">${p.name}</div><div class="sizes">${keys.map(k=>`<button type="button" class="size-btn ${selectedSize[p.id]===k?"active":""}" data-size="${k}" ${p.soldOut?"disabled":""}>${k==="PKG"?"باكج":k}: ${p.oldPrice?`<span class="old-price">${p.oldPrice}</span>`:""}${p.prices[k]} EGP</button>`).join("")}</div><button type="button" class="add-btn" ${p.soldOut?"disabled":""}>${p.soldOut?"نفد المخزون":"أضف للسلة"}</button></div>`;
         card.querySelectorAll(".size-btn").forEach(b=>b.addEventListener("click",()=>{ if(p.soldOut)return; selectedSize[p.id]=b.dataset.size; renderProducts(); }));
         card.querySelector(".add-btn").addEventListener("click",()=>{ if(p.soldOut)return; const s=selectedSize[p.id], pr=p.prices[s], ex=cart.find(i=>i.id===p.id&&i.size===s); if(ex)ex.qty+=1; else cart.push({id:p.id,name:p.name,size:s,price:pr,qty:1}); renderCart(); });
