@@ -162,7 +162,7 @@
     themeToggle.addEventListener("click",toggleTheme); splashThemeToggle.addEventListener("click",toggleTheme);
     const PRODUCTS = [
       {id:1,name:"فراولة بالشوكولاتة البيضاء 🍓",cat:"special",tag:"شوكولاتة",image:"white-choc-strawberry.png",swatchColor:"#efe6dc",prices:{M:450,L:800}},
-      {id:2,name:"باكج مكس وتفاح أخضر بالشطة 🍏",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,image:"-green-apple-chili.png",prices:{PKG:700}},
+      {id:2,name:"باكج مكس وتفاح أخضر بالشطة 🥗🌶️🍏",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,image:"-green-apple-chili.png",prices:{PKG:700}},
       {id:3,name:"آيسكريم 🍨",cat:"special",tag:"مميز",soldOut:true,image:"icecream.jpeg.png",prices:{M:350}},
       {id:4,name:"أناناس 🍍",cat:"fruit",tag:"طبيعي",image:"pineapple.png",prices:{M:450,L:800}},
       {id:5,name:"مكس كيوي وفراولة 🥝🍓",cat:"mix",tag:"مكس",image:"kiwi-strawberry.png",prices:{M:450,L:800}},
@@ -176,11 +176,11 @@
       {id:13,name:"باكج 2 (فراولة ومشكل) 🍓🥗",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,image:"mix-fruits-2.png",prices:{PKG:700}},
       {id:14,name:"أناناس وفراولة (2) 🍍🍓",cat:"mix",tag:"مكس",image:"pineapple-strawberry-2.png",prices:{M:450,L:800}},
       {id:15,name:"مانجو سبايسي 🥭🌶️",cat:"special",tag:"سبايسي",soldOut:true,image:"mango-spicy.png",prices:{M:450,L:800}},
-      {id:16,name:"باكج 3 (مكس + مانجو سبايسي) 🥗🌶️",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,soldOut:true,image:"mix-mango-spicy.png",prices:{PKG:700}},
+      {id:16,name:"باكج 3 (مكس + مانجو سبايسي) 🥗🥭🌶️",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,soldOut:true,image:"mix-mango-spicy.png",prices:{PKG:700}},
       {id:17,name:"تفاح أحمر 🍎",cat:"fruit",tag:"طبيعي",image:"apple.png",prices:{M:400,L:750}},
       {id:18,name:"مكس فواكه مشكل 🥗",cat:"mix",tag:"مكس",image:"mix-fruits.png",prices:{M:450,L:800}},
       {id:19,name:"فراولة بالسكر 🍓",cat:"special",tag:"بالسكر",image:"strawberry-sugar.png",swatchColor:"#f7d4de",prices:{M:450,L:800}},
-      {id:20,name:"تفاح سبايسي 🍎🌶️",cat:"special",tag:"سبايسي",image:"spicy-apple.png",swatchColor:"#e6a397",prices:{M:450,L:800}}
+      {id:20,name:"تفاح أخضر سبايسي 🍏🌶️",cat:"special",tag:"سبايسي",image:"spicy-apple.png",swatchColor:"#e6a397",prices:{M:450,L:800}}
     ];
         const selectedSize = {}, cart = [];
     let appliedCoupon = null, activeCat = "all", searchQuery = "";
