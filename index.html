@@ -81,9 +81,18 @@
       <p class="splash-lead">أول علامة سودانية للفواكه المجففة</p>
       <p class="splash-sub">Freeze-Dried Fruit | طبيعي 100%</p>
       <div class="splash-badges"><span>🍓 طبيعية 100% – مرخصة</span><span>🚚 توصيل: الإمارات، الخليج، مصر</span></div>
+      <div class="splash-promo" style="width:100%;padding:10px 12px;border-radius:16px;background:var(--pill-bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.86rem;">
+        <span>🎁 كود <strong>CRUNCH20</strong> (خصم 20%)</span>
+        <button class="secondary-btn" id="splashApplyPromo" type="button">فعّلي الكود وادخلي</button>
+      </div>
       <div class="splash-actions">
         <button class="enter-btn" id="enterStore" type="button">تصفح المنتجات</button>
         <button class="splash-theme-btn" id="splashThemeToggle" type="button">🌙 ليلي</button>
+      </div>
+      <div class="filters" id="splashQuickCats" style="justify-content:center;">
+        <button type="button" class="filter-btn" data-splash-cat="fruit">فواكه</button>
+        <button type="button" class="filter-btn" data-splash-cat="mix">مكس وباكجات</button>
+        <button type="button" class="filter-btn" data-splash-cat="special">إضافات وشوكولاتة</button>
       </div>
       <div class="social-links">
         <a class="social-btn" id="igLink" href="https://www.instagram.com/crunch.n.more?jplx=NjZ5d29qOXRoZjg2&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;">
@@ -238,6 +247,20 @@
     document.getElementById("closeCart").addEventListener("click",()=>cartDrawer.classList.remove("open"));
     document.getElementById("openOrdersDrawer").addEventListener("click",()=>{renderOrdersDrawer();ordersDrawer.classList.add("open");});
     document.getElementById("closeOrdersDrawer").addEventListener("click",()=>ordersDrawer.classList.remove("open"));
+    document.querySelectorAll("[data-splash-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.splashCat;
+        document.querySelectorAll(".filter-btn").forEach(x => x.classList.toggle("active", x.dataset.cat === activeCat));
+        renderProducts();
+        openStore();
+      });
+    });
+    document.getElementById("splashApplyPromo").addEventListener("click", () => {
+      couponInput.value = "CRUNCH20";
+      openStore();
+      document.getElementById("applyCouponBtn").click();
+      cartDrawer.classList.add("open");
+    });
     function buildOrderText(o){ return [`طلب جديد - Crunch N More (${o.id})`,o.createdAt,...o.items.map(c=>`- ${c.name} (${c.size}) × ${c.qty} = ${c.price*c.qty} EGP`),o.coupon?`كود الخصم: ${o.coupon} (-${o.discount} EGP)`:null,`الإجمالي: ${o.total} EGP`,`الاسم: ${o.customer.name}`,`رقم الهاتف: ${o.customer.phone}`,`رقم واتساب: ${o.customer.whatsapp}`,`العنوان: ${o.customer.address}`,`الطابق ورقم الشقة: ${o.customer.floorApt}`].filter(Boolean).join("\n"); }
     function renderReceipt(o,msg){ const box=document.getElementById("receiptBox"), txt=buildOrderText(o), wa=WHATSAPP_NUMBER?`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(txt)}`:""; box.innerHTML=`<strong>تم تسجيل طلبك ✓</strong><div>رقم الطلب: <strong>${o.id}</strong></div>${msg?`<small>${msg}</small>`:""}<div><strong>الإجمالي: ${o.total} EGP</strong></div><div class="receipt-actions">${wa?`<a class="wa-btn" href="${wa}" target="_blank" rel="noopener noreferrer">إرسال عبر واتساب</a>`:""}<button type="button" class="secondary-btn" id="copyReceiptBtn">نسخ الفاتورة</button></div>`; box.style.display="flex"; document.getElementById("copyReceiptBtn").addEventListener("click",()=>navigator.clipboard?.writeText(txt)); }
     function renderOrdersDrawer(){ const o=loadOrders(); document.getElementById("ordersCount").textContent=o.length; document.getElementById("ordersList").innerHTML=o.length?o.map(x=>`<div class="order-history-card"><strong>${x.id}</strong><small>${x.customer.name} — ${x.total} EGP</small></div>`).join(""):"<p style='color:var(--muted)'>لا توجد طلبات مسجلة بعد.</p>"; }
