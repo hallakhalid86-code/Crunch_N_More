@@ -121,17 +121,18 @@
   <div class="drawer" id="cartDrawer"><div class="drawer-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;"><h2 style="margin:0;font-size:1.1rem;">سلة الطلب</h2><button id="closeCart" type="button" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;">✕</button></div>
     <div id="cartItems"></div>
-    <div><div class="coupon-box"><input id="couponInput" type="text" placeholder="كود الخصم (CRUNCH10)" /><button class="coupon-btn" id="applyCouponBtn" type="button">تطبيق</button></div><div class="coupon-msg" id="couponMsg"></div></div>
+    <div><div class="coupon-box"><input id="couponInput" type="text" placeholder="كود الخصم (CRUNCH20)" /><button class="coupon-btn" id="applyCouponBtn" type="button">تطبيق</button></div><div class="coupon-msg" id="couponMsg"></div></div>
     <div class="totals-box">
       <div class="totals-row"><span>المجموع الفرعي:</span><span><strong id="cartSubtotal">0</strong> EGP</span></div>
       <div class="totals-row" id="discountRow" style="display:none;"><span>الخصم (<span id="appliedCodeLabel"></span>):</span><span>-<strong id="cartDiscount">0</strong> EGP</span></div>
       <div class="totals-row totals-final"><span>الإجمالي النهائي:</span><span><span id="cartTotal">0</span> EGP</span></div>
     </div>
     <form class="checkout-form" id="checkoutForm">
-      <input id="customerName" type="text" required placeholder="الاسم الثلاثي *" />
-      <textarea id="customerAddress" required placeholder="الدولة، المدينة، المنطقة، الشارع *"></textarea>
-      <input id="customerPhone" type="tel" required placeholder="رقم الهاتف / واتساب *" />
-      <input id="backupPhone" type="tel" placeholder="رقم احتياطي (اختياري)" />
+      <input id="customerName" type="text" required placeholder="الاسم *" />
+      <input id="customerPhone" type="tel" required placeholder="رقم الهاتف *" />
+      <input id="whatsappPhone" type="tel" required placeholder="رقم واتساب *" />
+      <textarea id="customerAddress" required placeholder="العنوان (الدولة، المدينة، المنطقة، الشارع) *"></textarea>
+      <input id="floorApt" type="text" required placeholder="الطابق ورقم الشقة *" />
       <div class="form-note" id="formNote"></div>
       <button class="checkout-btn" id="checkoutBtn" type="submit">تأكيد وإرسال الطلب</button>
     </form>
@@ -143,7 +144,11 @@
   </div></div>
   <script>
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/xgaybwbl"; const WHATSAPP_NUMBER = "";
-    const COUPONS = { CRUNCH10:{type:"percent",value:10}, HALA50:{type:"fixed",value:50} };
+    const COUPONS = {
+      CRUNCH10: { type: "percent", value: 10 },
+      CRUNCH20: { type: "percent", value: 20, oncePerDevice: true },
+      HALA50: { type: "fixed", value: 50 }
+    };
     const splashPage = document.getElementById("splashPage"), storePage = document.getElementById("storePage");
     const themeToggle = document.getElementById("themeToggle"), splashThemeToggle = document.getElementById("splashThemeToggle");
     function openStore(){ splashPage.style.display="none"; storePage.classList.add("active"); window.scrollTo({top:0,behavior:"instant"}); }
@@ -207,16 +212,30 @@
       const dr=document.getElementById("discountRow"); if(appliedCoupon&&discount>0){dr.style.display="flex";document.getElementById("appliedCodeLabel").textContent=appliedCoupon.code;}else dr.style.display="none";
     }
     const couponInput=document.getElementById("couponInput"), couponMsg=document.getElementById("couponMsg");
-    document.getElementById("applyCouponBtn").addEventListener("click",()=>{ const c=couponInput.value.trim().toUpperCase(); if(!c){appliedCoupon=null;couponMsg.textContent="تم إزالة الكود.";renderCart();return;} const f=COUPONS[c]; if(!f){appliedCoupon=null;couponMsg.textContent="الكود غير صحيح.";renderCart();return;} appliedCoupon={code:c,...f}; couponMsg.textContent=f.type==="percent"?`خصم ${f.value}%`:`خصم ${f.value} EGP`; renderCart(); });
+    document.getElementById("applyCouponBtn").addEventListener("click",()=>{
+      const c=couponInput.value.trim().toUpperCase();
+      if(!c){appliedCoupon=null;couponMsg.textContent="تم إزالة الكود.";renderCart();return;}
+      const f=COUPONS[c];
+      if(!f){appliedCoupon=null;couponMsg.textContent="الكود غير صحيح.";renderCart();return;}
+      if(f.oncePerDevice && localStorage.getItem("cnm_used_"+c)){
+        appliedCoupon=null;
+        couponMsg.textContent="تم استخدام هذا الكود مسبقاً.";
+        renderCart();
+        return;
+      }
+      appliedCoupon={code:c,...f};
+      couponMsg.textContent=f.type==="percent"?`خصم ${f.value}%`:`خصم ${f.value} EGP`;
+      renderCart();
+    });
     const cartDrawer=document.getElementById("cartDrawer"), ordersDrawer=document.getElementById("ordersDrawer");
     document.getElementById("openCart").addEventListener("click",()=>cartDrawer.classList.add("open"));
     document.getElementById("closeCart").addEventListener("click",()=>cartDrawer.classList.remove("open"));
     document.getElementById("openOrdersDrawer").addEventListener("click",()=>{renderOrdersDrawer();ordersDrawer.classList.add("open");});
     document.getElementById("closeOrdersDrawer").addEventListener("click",()=>ordersDrawer.classList.remove("open"));
-    function buildOrderText(o){ return [`طلب جديد - Crunch N More (${o.id})`,o.createdAt,...o.items.map(c=>`- ${c.name} (${c.size}) × ${c.qty} = ${c.price*c.qty} EGP`),`الإجمالي: ${o.total} EGP`,`الاسم: ${o.customer.name}`,`العنوان: ${o.customer.address}`,`الرقم: ${o.customer.phone}`].join("\n"); }
+    function buildOrderText(o){ return [`طلب جديد - Crunch N More (${o.id})`,o.createdAt,...o.items.map(c=>`- ${c.name} (${c.size}) × ${c.qty} = ${c.price*c.qty} EGP`),o.coupon?`كود الخصم: ${o.coupon} (-${o.discount} EGP)`:null,`الإجمالي: ${o.total} EGP`,`الاسم: ${o.customer.name}`,`رقم الهاتف: ${o.customer.phone}`,`رقم واتساب: ${o.customer.whatsapp}`,`العنوان: ${o.customer.address}`,`الطابق ورقم الشقة: ${o.customer.floorApt}`].filter(Boolean).join("\n"); }
     function renderReceipt(o,msg){ const box=document.getElementById("receiptBox"), txt=buildOrderText(o), wa=WHATSAPP_NUMBER?`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(txt)}`:""; box.innerHTML=`<strong>تم تسجيل طلبك ✓</strong><div>رقم الطلب: <strong>${o.id}</strong></div>${msg?`<small>${msg}</small>`:""}<div><strong>الإجمالي: ${o.total} EGP</strong></div><div class="receipt-actions">${wa?`<a class="wa-btn" href="${wa}" target="_blank" rel="noopener noreferrer">إرسال عبر واتساب</a>`:""}<button type="button" class="secondary-btn" id="copyReceiptBtn">نسخ الفاتورة</button></div>`; box.style.display="flex"; document.getElementById("copyReceiptBtn").addEventListener("click",()=>navigator.clipboard?.writeText(txt)); }
     function renderOrdersDrawer(){ const o=loadOrders(); document.getElementById("ordersCount").textContent=o.length; document.getElementById("ordersList").innerHTML=o.length?o.map(x=>`<div class="order-history-card"><strong>${x.id}</strong><small>${x.customer.name} — ${x.total} EGP</small></div>`).join(""):"<p style='color:var(--muted)'>لا توجد طلبات مسجلة بعد.</p>"; }
-    document.getElementById("checkoutForm").addEventListener("submit",async e=>{ e.preventDefault(); if(!cart.length){document.getElementById("formNote").textContent="أضيفي منتجاً للسلة.";return;} const {subtotal,discount,total}=calculateTotals(); const order={id:"CNM-"+Date.now().toString().slice(-6),createdAt:new Date().toLocaleString("ar-EG"),items:[...cart],coupon:discount>0?appliedCoupon.code:null,subtotal,discount,total,customer:{name:customerName.value.trim(),address:customerAddress.value.trim(),phone:customerPhone.value.trim(),backupPhone:backupPhone.value.trim()}}; let msg="أضيفي رابط Formspree لتفعيل الإيميل."; if(FORMSPREE_ENDPOINT){ try{const r=await fetch(FORMSPREE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({details:buildOrderText(order)})}); msg=r.ok?"تم الإرسال للإيميل.":"تعذر الإرسال للإيميل.";}catch{msg="تعذر الاتصال بالإيميل.";} } const orders=loadOrders(); orders.unshift(order); saveOrders(orders); cart.length=0; appliedCoupon=null; e.target.reset(); renderCart(); renderReceipt(order,msg); });
+    document.getElementById("checkoutForm").addEventListener("submit",async e=>{ e.preventDefault(); if(!cart.length){document.getElementById("formNote").textContent="أضيفي منتجاً للسلة.";return;} const {subtotal,discount,total}=calculateTotals(); const order={id:"CNM-"+Date.now().toString().slice(-6),createdAt:new Date().toLocaleString("ar-EG"),items:[...cart],coupon:discount>0?appliedCoupon.code:null,subtotal,discount,total,customer:{name:customerName.value.trim(),phone:customerPhone.value.trim(),whatsapp:whatsappPhone.value.trim(),address:customerAddress.value.trim(),floorApt:floorApt.value.trim()}}; let msg="أضيفي رابط Formspree لتفعيل الإيميل."; if(FORMSPREE_ENDPOINT){ try{const r=await fetch(FORMSPREE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({details:buildOrderText(order)})}); msg=r.ok?"تم الإرسال للإيميل.":"تعذر الإرسال للإيميل.";}catch{msg="تعذر الاتصال بالإيميل.";} } if(appliedCoupon?.oncePerDevice) localStorage.setItem("cnm_used_"+appliedCoupon.code,"1"); const orders=loadOrders(); orders.unshift(order); saveOrders(orders); cart.length=0; appliedCoupon=null; e.target.reset(); renderCart(); renderReceipt(order,msg); });
     renderProducts(); renderCart(); renderOrdersDrawer();
   </script>
 </body>
