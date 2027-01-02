@@ -5,474 +5,219 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crunch N More | فواكه مجففة بالتجميد</title>
   <style>
-    :root {
-      --bg: #eef5f0;
-      --card: rgba(255, 253, 248, 0.96);
-      --text: #1c3a29;
-      --muted: #5a7263;
-      --accent: #2e6b44;
-      --accent-dark: #1f4d30;
-      --gold: #d9a036;
-      --danger: #c0392b;
-      --border: rgba(46, 107, 68, 0.16);
-      --shadow: 0 10px 28px rgba(28, 58, 41, 0.08);
-    }
-
-    html[data-theme="dark"] {
-      --bg: #0d2818;
-      --card: rgba(20, 48, 32, 0.94);
-      --text: #f0f7f2;
-      --muted: #a6c0b0;
-      --accent: #4caf73;
-      --accent-dark: #388e58;
-      --border: rgba(255, 255, 255, 0.12);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .splash {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-    }
-
-    .splash-content {
-      max-width: 470px;
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px 24px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .splash-logo {
-      width: min(190px, 56vw);
-      max-height: 190px;
-      object-fit: contain;
-      border-radius: 18px;
-    }
-
-    .splash h1 { margin: 0; font-size: 1.9rem; color: var(--accent); }
-    .splash-lead { margin: 0; font-weight: 700; font-size: 1.05rem; }
-    .splash-sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
-
-    .splash-badges {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .splash-actions, .social-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: 100%;
-      margin-top: 6px;
-    }
-
-    .enter-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 26px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex: 1;
-      min-width: 160px;
-    }
-
-    .splash-theme-btn, .social-btn, .theme-btn {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .store-page { display: none; min-height: 100vh; padding-bottom: 90px; }
-    .store-page.active { display: block; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      backdrop-filter: blur(8px);
-    }
-
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--accent); }
-    .container { max-width: 1080px; margin: 0 auto; padding: 18px 14px; }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .product-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      position: relative;
-    }
-
-    .product-card.sold-out { opacity: 0.72; }
-    .sold-out-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--danger);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      z-index: 2;
-    }
-
-    .bundle-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: #ff5722;
-      color: #fff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      z-index: 2;
-    }
-
-    .product-img {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
-      border-radius: 12px;
-      background: #dfeae2;
-    }
-
-    .product-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
-    .product-price { font-weight: 800; color: var(--accent); font-size: 1.05rem; }
-
-    .add-btn {
-      margin-top: auto;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .add-btn:disabled {
-      background: #8c9a91;
-      cursor: not-allowed;
-    }
-
-    .cart-bar {
-      position: fixed;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      max-width: 520px;
-      margin: 0 auto;
-      background: var(--accent);
-      color: #fff;
-      border-radius: 16px;
-      padding: 13px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-      cursor: pointer;
-      z-index: 60;
-      font-weight: 700;
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal.active { display: flex; }
-    .modal-box {
-      background: var(--card);
-      width: 100%;
-      max-width: 460px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 20px;
-      padding: 20px;
-      border: 1px solid var(--border);
-    }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      margin-bottom: 10px;
-      font-family: inherit;
-    }
+    :root { --bg:#eef5f0; --card:rgba(255,253,250,.96); --text:#1c1917; --muted:#57534e; --accent:#1c1917; --accent-dark:#292524; --accent-text:#fff; --border:rgba(28,25,23,.12); --pill-bg:#efe9e0; --header-bg:rgba(242,249,244,.92); --soft-shadow:0 12px 28px rgba(28,25,23,.08); }
+    html[data-theme="dark"] { --bg:#0d2818; --card:rgba(27,24,22,.96); --text:#f5f1ec; --muted:#b6aea7; --accent:#f5f1ec; --accent-dark:#e2dad0; --accent-text:#1c1917; --border:rgba(255,255,255,.14); --pill-bg:#262220; --header-bg:rgba(13,40,24,.92); --soft-shadow:0 14px 32px rgba(0,0,0,.35); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .splash { min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:28px 18px; background:linear-gradient(rgba(20,17,15,.28),rgba(20,17,15,.38)),url("IMG_6730.png") center/cover fixed no-repeat; }
+    .splash-content { max-width:470px; width:100%; display:flex; flex-direction:column; align-items:center; gap:12px; padding:28px 22px; border-radius:28px; background:var(--card); border:1px solid var(--border); box-shadow:var(--soft-shadow); }
+    .splash-logo { width:min(190px,56vw); max-height:170px; object-fit:contain; border-radius:18px; }
+    .splash h1 { margin:0; font-size:1.9rem; }
+    .splash-lead { margin:0; font-weight:700; }
+    .splash-sub { margin:0; color:var(--muted); font-size:.9rem; }
+    .splash-badges { display:flex; flex-direction:column; gap:4px; width:100%; font-size:.88rem; color:var(--muted); }
+    .splash-actions, .social-links { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+    .enter-btn { background:var(--accent); color:var(--accent-text); border:0; border-radius:999px; padding:12px 28px; font-weight:800; cursor:pointer; }
+    .splash-theme-btn, .social-btn, .theme-btn, .home-btn, .orders-btn { background:var(--pill-bg); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:8px 14px; font-weight:700; font-size:.85rem; text-decoration:none; cursor:pointer; }
+    .store-page { display:none; min-height:100vh; background:linear-gradient(160deg,rgba(45,106,79,.72),rgba(27,67,50,.78)),url("IMG_6730.png") repeat; background-size:auto,190px 190px; }
+    html[data-theme="dark"] .store-page { background:linear-gradient(160deg,rgba(13,40,24,.84),rgba(20,54,36,.90)),url("IMG_6730.png") repeat; background-size:auto,190px 190px; }
+    .store-page.active { display:block; }
+    header { position:sticky; top:0; z-index:10; background:var(--header-bg); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; cursor:pointer; }
+    .brand img { width:42px; height:42px; border-radius:10px; object-fit:contain; }
+    .header-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .cart-btn { background:var(--accent); color:var(--accent-text); border:0; border-radius:999px; padding:8px 15px; font-weight:700; cursor:pointer; }
+    main { max-width:1040px; margin:0 auto; padding:20px 16px 64px; }
+    .toolbar { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:12px 14px; margin-bottom:18px; display:flex; flex-direction:column; gap:10px; box-shadow:var(--soft-shadow); }
+    .toolbar-top, .toolbar-controls { display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; align-items:center; font-size:.88rem; color:var(--muted); }
+    .filters { display:flex; gap:6px; flex-wrap:wrap; }
+    .filter-btn { border:1px solid var(--border); background:var(--pill-bg); color:var(--text); border-radius:999px; padding:6px 12px; font-size:.82rem; font-weight:700; cursor:pointer; }
+    .filter-btn.active { background:var(--accent); color:var(--accent-text); }
+    .search-input { min-width:210px; flex:1; max-width:300px; border:1px solid var(--border); background:var(--pill-bg); color:var(--text); border-radius:999px; padding:7px 14px; font-family:inherit; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--soft-shadow); }
+    .card.is-soldout { opacity:.65; }
+    .img-frame { position:relative; width:100%; aspect-ratio:1/1; background:var(--pill-bg); padding:8px; }
+    .img-frame img { width:100%; height:100%; object-fit:cover; border-radius:14px; display:block; }
+    .color-swatch { width:100%; height:100%; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px; text-align:center; color:#1c1917; border:1px solid var(--border); }
+    .color-swatch strong { background:rgba(255,255,255,.72); padding:4px 12px; border-radius:999px; }
+    .badge-tag, .soldout-badge { position:absolute; top:16px; border-radius:999px; padding:3px 10px; font-size:.74rem; font-weight:800; z-index:2; }
+    .badge-tag { right:16px; background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .soldout-badge { left:16px; background:#991b1b; color:#fff; }
+    .card-body { padding:14px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .promo-pill { display:inline-flex; width:fit-content; background:linear-gradient(135deg,#b91c1c,#ea580c); color:#fff; border-radius:999px; padding:3px 10px; font-size:.75rem; font-weight:800; }
+    .title { font-weight:800; }
+    .sizes { display:flex; gap:6px; flex-wrap:wrap; }
+    .size-btn { flex:1; border:1px solid var(--border); background:var(--pill-bg); color:var(--text); border-radius:10px; padding:7px 8px; font-size:.82rem; font-weight:700; cursor:pointer; }
+    .size-btn.active { background:var(--accent); color:var(--accent-text); }
+    .old-price { text-decoration:line-through; opacity:.7; font-size:.8em; margin-inline-end:4px; }
+    .add-btn { margin-top:auto; width:100%; border:0; border-radius:12px; padding:11px; background:var(--accent); color:var(--accent-text); font-weight:800; cursor:pointer; }
+    .size-btn:disabled, .add-btn:disabled { opacity:.55; cursor:not-allowed; }
+    .drawer { position:fixed; inset:0; background:rgba(0,0,0,.52); display:none; justify-content:flex-end; z-index:50; }
+    .drawer.open { display:flex; }
+    .drawer-panel { width:min(430px,100%); background:var(--card); color:var(--text); height:100%; padding:20px; display:flex; flex-direction:column; gap:12px; overflow-y:auto; }
+    .cart-item { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px; gap:8px; }
+    .qty-controls { display:inline-flex; align-items:center; gap:6px; }
+    .qty-btn { width:26px; height:26px; border-radius:8px; border:1px solid var(--border); background:var(--pill-bg); color:var(--text); font-weight:800; cursor:pointer; }
+    .remove-btn { border:0; background:transparent; color:var(--muted); cursor:pointer; text-decoration:underline; }
+    .coupon-box { display:flex; gap:6px; }
+    .coupon-box input { flex:1; border:1px solid var(--border); border-radius:10px; padding:8px 10px; background:var(--pill-bg); color:var(--text); text-transform:uppercase; }
+    .coupon-btn, .checkout-btn { border:0; border-radius:10px; padding:10px 13px; background:var(--accent); color:var(--accent-text); font-weight:800; cursor:pointer; }
+    .totals-box, .checkout-form { display:flex; flex-direction:column; gap:8px; padding-top:8px; border-top:1px solid var(--border); }
+    .totals-row { display:flex; justify-content:space-between; }
+    .totals-final { font-weight:800; font-size:1.06rem; }
+    .checkout-form input, .checkout-form textarea { width:100%; border:1px solid var(--border); border-radius:10px; padding:9px 11px; background:var(--pill-bg); color:var(--text); font-family:inherit; }
+    .receipt-card, .order-history-card { border:1px solid var(--border); background:var(--pill-bg); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:6px; }
+    .receipt-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .secondary-btn { border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:8px 12px; font-weight:700; cursor:pointer; }
+    .wa-btn { background:#25D366; color:#fff; border-radius:10px; padding:10px 14px; font-weight:800; text-decoration:none; text-align:center; width:100%; }
   </style>
 </head>
 <body>
-  <!-- شاشة البداية -->
-  <section class="splash" id="splash">
+  <section class="splash" id="splashPage">
     <div class="splash-content">
-      <img src="logo.png" alt="Crunch N More" class="splash-logo" onerror="this.style.display='none'" />
+      <img class="splash-logo" src="IMG_5962.jpeg" alt="Crunch N More" onerror="this.style.display='none'" />
       <h1>Crunch N More</h1>
-      <p class="splash-lead">فواكه مجففة بالتجميد بطعم طبيعي ومقرمش</p>
-      <p class="splash-sub">شحن داخل مصر والخليج 🇪🇬🇦🇪</p>
-      <div class="splash-badges">
-        <span>🔥 عرض التوفير الكبير على الباقات 🚀</span>
-      </div>
+      <p class="splash-lead">أول علامة سودانية للفواكه المجففة</p>
+      <p class="splash-sub">Freeze-Dried Fruit | طبيعي 100%</p>
+      <div class="splash-badges"><span>🍓 طبيعية 100% – مرخصة</span><span>🚚 توصيل: الإمارات، الخليج، مصر</span></div>
       <div class="splash-actions">
-        <button class="enter-btn" onclick="enterStore()">تصفح المتجر الآن</button>
-        <button class="splash-theme-btn" onclick="toggleTheme()" id="themeBtnSplash">🌙 الوضع الداكن</button>
+        <button class="enter-btn" id="enterStore" type="button">تصفح المنتجات</button>
+        <button class="splash-theme-btn" id="splashThemeToggle" type="button">🌙 ليلي</button>
       </div>
       <div class="social-links">
-        <a class="social-btn" href="https://www.instagram.com/crunch.n.more" target="_blank">Instagram</a>
-        <a class="social-btn" href="https://www.tiktok.com/@crunch.n.more" target="_blank">TikTok</a>
+        <a class="social-btn" id="igLink" href="https://www.instagram.com/crunch.n.more?jplx=NjZ5d29qOXRoZjg2&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="social-btn" id="ttLink" href="https://www.tiktok.com/@crunch.n.more" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="social-btn" id="fbLink" href="https://www.facebook.com/share/1KpepEUy8M/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
       </div>
     </div>
   </section>
-
-  <!-- صفحة المتجر -->
-  <section class="store-page" id="storePage">
+  <div class="store-page" id="storePage">
     <header>
-      <div class="brand">Crunch N More</div>
-      <button class="theme-btn" onclick="toggleTheme()" id="themeBtnStore">🌙</button>
+      <div class="brand" id="backHome"><img src="IMG_5962.jpeg" alt="Crunch N More" onerror="this.style.display='none'" /><span>Crunch N More</span></div>
+      <div class="header-actions">
+        <button class="home-btn" id="homeBtn" type="button">الرئيسية</button>
+        <button class="orders-btn" id="openOrdersDrawer" type="button">طلباتي (<span id="ordersCount">0</span>)</button>
+        <button class="theme-btn" id="themeToggle" type="button">🌙 ليلي</button>
+        <button class="cart-btn" id="openCart" type="button">السلة (<span id="cartCount">0</span>)</button>
+      </div>
     </header>
-
-    <div class="container">
-      <div class="products-grid" id="productsGrid"></div>
-    </div>
-
-    <div class="cart-bar" onclick="openCart()">
-      <span id="cartCount">السلة (0)</span>
-      <span id="cartTotal">0 ج.م</span>
-    </div>
-  </section>
-
-  <!-- نافذة السلة وإتمام الطلب -->
-  <div class="modal" id="cartModal">
-    <div class="modal-box">
-      <h3 style="margin-top:0;">إتمام الطلب</h3>
-      <div id="cartItems" style="margin-bottom:12px;"></div>
-
-      <input type="text" id="couponInput" placeholder="كود الخصم (إن وجد)" />
-      <button type="button" class="splash-theme-btn" style="width:100%; margin-bottom:12px;" onclick="applyCoupon()">تطبيق الكود</button>
-
-      <form id="orderForm" onsubmit="submitOrder(event)">
-        <input type="text" id="customerName" name="name" placeholder="الاسم بالكامل" required />
-        <input type="tel" id="customerPhone" name="phone" placeholder="رقم الهاتف / واتساب" required />
-        <textarea id="customerAddress" name="address" rows="2" placeholder="العنوان بالتفصيل" required></textarea>
-        <textarea id="customerNotes" name="notes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-
-        <button type="submit" class="enter-btn" style="width:100%;" id="submitOrderBtn">تأكيد وإرسال الطلب</button>
-      </form>
-      <button type="button" class="splash-theme-btn" style="width:100%; margin-top:8px;" onclick="closeCart()">إغلاق</button>
-    </div>
+    <main>
+      <div class="toolbar">
+        <div class="toolbar-top"><span>🍓 طبيعية 100% – مرخصة</span><span>🌍 الشحن: الإمارات، الخليج، مصر</span></div>
+        <div class="toolbar-controls">
+          <div class="filters" id="categoryFilters">
+            <button type="button" class="filter-btn active" data-cat="all">الكل</button>
+            <button type="button" class="filter-btn" data-cat="fruit">فواكه</button>
+            <button type="button" class="filter-btn" data-cat="mix">مكس وباكجات</button>
+            <button type="button" class="filter-btn" data-cat="special">إضافات وشوكولاتة</button>
+          </div>
+          <input type="search" class="search-input" id="searchInput" placeholder="ابحثي عن نكهة (مثال: فراولة)" />
+        </div>
+      </div>
+      <section class="grid" id="productsGrid"></section>
+    </main>
   </div>
-
+  <div class="drawer" id="cartDrawer"><div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><h2 style="margin:0;font-size:1.1rem;">سلة الطلب</h2><button id="closeCart" type="button" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;">✕</button></div>
+    <div id="cartItems"></div>
+    <div><div class="coupon-box"><input id="couponInput" type="text" placeholder="كود الخصم (CRUNCH10)" /><button class="coupon-btn" id="applyCouponBtn" type="button">تطبيق</button></div><div class="coupon-msg" id="couponMsg"></div></div>
+    <div class="totals-box">
+      <div class="totals-row"><span>المجموع الفرعي:</span><span><strong id="cartSubtotal">0</strong> EGP</span></div>
+      <div class="totals-row" id="discountRow" style="display:none;"><span>الخصم (<span id="appliedCodeLabel"></span>):</span><span>-<strong id="cartDiscount">0</strong> EGP</span></div>
+      <div class="totals-row totals-final"><span>الإجمالي النهائي:</span><span><span id="cartTotal">0</span> EGP</span></div>
+    </div>
+    <form class="checkout-form" id="checkoutForm">
+      <input id="customerName" type="text" required placeholder="الاسم الثلاثي *" />
+      <textarea id="customerAddress" required placeholder="الدولة، المدينة، المنطقة، الشارع *"></textarea>
+      <input id="customerPhone" type="tel" required placeholder="رقم الهاتف / واتساب *" />
+      <input id="backupPhone" type="tel" placeholder="رقم احتياطي (اختياري)" />
+      <div class="form-note" id="formNote"></div>
+      <button class="checkout-btn" id="checkoutBtn" type="submit">تأكيد وإرسال الطلب</button>
+    </form>
+    <div id="receiptBox" style="display:none;" class="receipt-card"></div>
+  </div></div>
+  <div class="drawer" id="ordersDrawer"><div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><h2 style="margin:0;font-size:1.1rem;">سجل الطلبات</h2><button id="closeOrdersDrawer" type="button" style="border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;">✕</button></div>
+    <div id="ordersList" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </div></div>
   <script>
-    // رابط استقبال الطلبات عبر الإيميل (Formspree)
-    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xgaybwbl";
-
-    let cart = [];
-    let selectedSize = "standard";
-    let appliedCoupon = null;
-
-    const products = [
-      { id: 1, name: "فراولة مجففة بالتجميد", price: 150, image: "strawberry.jpg", soldOut: false, bundle: false },
-      { id: 2, name: "مانجو مجففة بالتجميد", price: 160, image: "mango.jpg", soldOut: false, bundle: false },
-      { id: 3, name: "موز مجفف بالتجميد", price: 130, image: "banana.jpg", soldOut: false, bundle: false },
-      { id: 4, name: "آيس كريم مجفف", price: 180, image: "icecream.jpg", soldOut: true, bundle: false },
-      { id: 5, name: "كيوي مجفف بالتجميد", price: 170, image: "kiwi.jpg", soldOut: true, bundle: false },
-      { id: 6, name: "مانجو سبايسي مجفف", price: 175, image: "spicy-mango.jpg", soldOut: true, bundle: false },
-      { id: 7, name: "باقة التوفير 3 (عرض التوفير الكبير 🚀🔥)", price: 420, image: "package3.jpg", soldOut: true, bundle: true }
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xgaybwbl"; const WHATSAPP_NUMBER = "";
+    const COUPONS = { CRUNCH10:{type:"percent",value:10}, HALA50:{type:"fixed",value:50} };
+    const splashPage = document.getElementById("splashPage"), storePage = document.getElementById("storePage");
+    const themeToggle = document.getElementById("themeToggle"), splashThemeToggle = document.getElementById("splashThemeToggle");
+    function openStore(){ splashPage.style.display="none"; storePage.classList.add("active"); window.scrollTo({top:0,behavior:"instant"}); }
+    function openHome(){ storePage.classList.remove("active"); splashPage.style.display="flex"; window.scrollTo({top:0,behavior:"instant"}); }
+    document.getElementById("enterStore").addEventListener("click",openStore);
+    document.getElementById("homeBtn").addEventListener("click",openHome);
+    document.getElementById("backHome").addEventListener("click",openHome);
+    function applyTheme(m){ document.documentElement.setAttribute("data-theme",m); localStorage.setItem("cnm_theme",m); const t=m==="dark"?"☀️ نهاري":"🌙 ليلي"; themeToggle.textContent=t; splashThemeToggle.textContent=t; }
+    applyTheme(localStorage.getItem("cnm_theme")||"light");
+    function toggleTheme(){ applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"); }
+    themeToggle.addEventListener("click",toggleTheme); splashThemeToggle.addEventListener("click",toggleTheme);
+    const PRODUCTS = [
+      {id:1,name:"فراولة بالشوكولاتة البيضاء 🍓",cat:"special",tag:"شوكولاتة",image:"white-choc-strawberry.png",swatchColor:"#efe6dc",prices:{M:450,L:800}},
+      {id:2,name:"باكج مكس وتفاح أخضر بالشطة 🍏",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,image:"-green-apple-chili.png",prices:{PKG:700}},
+      {id:3,name:"آيسكريم 🍨",cat:"special",tag:"مميز",soldOut:true,image:"icecream.jpeg.png",prices:{M:350}},
+      {id:4,name:"أناناس 🍍",cat:"fruit",tag:"طبيعي",image:"pineapple.png",prices:{M:450,L:800}},
+      {id:5,name:"مكس كيوي وفراولة 🥝🍓",cat:"mix",tag:"مكس",image:"kiwi-strawberry.png",prices:{M:450,L:800}},
+      {id:6,name:"كيوي 🥝",cat:"fruit",tag:"طبيعي",soldOut:true,image:"kiwi.png",prices:{M:450,L:800}},
+      {id:7,name:"موز وفراولة 🍌🍓",cat:"mix",tag:"مكس",image:"banana-strawberry.png",prices:{M:450,L:800}},
+      {id:8,name:"موز 🍌",cat:"fruit",tag:"طبيعي",image:"banana.png",prices:{M:350,L:600}},
+      {id:9,name:"فراولة حامضة 🍓",cat:"fruit",tag:"طبيعي",image:"strawberry.png",swatchColor:"#e88d9c",prices:{M:450,L:800}},
+      {id:10,name:"مانجو 🥭",cat:"fruit",tag:"طبيعي",image:"mango.png",prices:{M:450,L:800}},
+      {id:11,name:"أناناس وفراولة 🍍🍓",cat:"mix",tag:"مكس",image:"pineapple-strawberry.png",prices:{M:450,L:800}},
+      {id:12,name:"باكج 1 (أناناس وفراولة ومكس 3 أنواع) 🍍🍓🥗",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:1350,image:"mix-fruits-1.png",prices:{PKG:1050}},
+      {id:13,name:"باكج 2 (فراولة ومشكل) 🍓🥗",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,image:"mix-fruits-2.png",prices:{PKG:700}},
+      {id:14,name:"أناناس وفراولة (2) 🍍🍓",cat:"mix",tag:"مكس",image:"pineapple-strawberry-2.png",prices:{M:450,L:800}},
+      {id:15,name:"مانجو سبايسي 🥭🌶️",cat:"special",tag:"سبايسي",soldOut:true,image:"mango-spicy.png",prices:{M:450,L:800}},
+      {id:16,name:"باكج 3 (مكس + مانجو سبايسي) 🥗🌶️",cat:"mix",tag:"باكج",promo:"عرض التوفير الكبير 🔥🚀",oldPrice:900,soldOut:true,image:"mix-mango-spicy.png",prices:{PKG:700}},
+      {id:17,name:"تفاح أحمر 🍎",cat:"fruit",tag:"طبيعي",image:"apple.png",prices:{M:400,L:750}},
+      {id:18,name:"مكس فواكه مشكل 🥗",cat:"mix",tag:"مكس",image:"mix-fruits.png",prices:{M:450,L:800}},
+      {id:19,name:"فراولة بالسكر 🍓",cat:"special",tag:"بالسكر",image:"strawberry-sugar.png",swatchColor:"#f7d4de",prices:{M:450,L:800}},
+      {id:20,name:"تفاح سبايسي 🍎🌶️",cat:"special",tag:"سبايسي",image:"spicy-apple.png",swatchColor:"#e6a397",prices:{M:450,L:800}}
     ];
-
-    function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      grid.innerHTML = products.map(p => `
-        <div class="product-card ${p.soldOut ? "sold-out" : ""}">
-          ${p.soldOut ? '<span class="sold-out-badge">نفدت الكمية</span>' : ""}
-          ${p.bundle ? '<span class="bundle-badge">عرض التوفير الكبير 🚀🔥</span>' : ""}
-          <img src="${p.image}" alt="${p.name}" class="product-img" onerror="this.style.visibility='hidden'" />
-          <h4 class="product-title">${p.name}</h4>
-          <div class="product-price">${p.price} ج.م</div>
-          <button class="add-btn" onclick="addToCart(${p.id})" ${p.soldOut ? "disabled" : ""}>
-            ${p.soldOut ? "غير متاح حالياً" : "إضافة للسلة"}
-          </button>
-        </div>
-      `).join("");
+        const selectedSize = {}, cart = [];
+    let appliedCoupon = null, activeCat = "all", searchQuery = "";
+    const grid = document.getElementById("productsGrid");
+    function loadOrders(){ try{return JSON.parse(localStorage.getItem("cnm_orders")||"[]");}catch{return[];} }
+    function saveOrders(o){ localStorage.setItem("cnm_orders",JSON.stringify(o)); renderOrdersDrawer(); }
+    function renderProducts(){
+      grid.innerHTML = "";
+      const filtered = PRODUCTS.filter(p => (activeCat==="all"||p.cat===activeCat) && (!searchQuery||p.name.toLowerCase().includes(searchQuery.toLowerCase()))).sort((a,b)=>Number(Boolean(a.soldOut))-Number(Boolean(b.soldOut)));
+      filtered.forEach(p => {
+        const keys = Object.keys(p.prices); if(!selectedSize[p.id]) selectedSize[p.id]=keys[0];
+        const card = document.createElement("article");
+        card.className = `card${p.soldOut?" is-soldout":""}`;
+        card.style.opacity = p.soldOut ? "0.65" : "1";
+        card.innerHTML = `<div class="img-frame"><span class="badge-tag">${p.tag}</span>${p.soldOut?`<span class="soldout-badge">نفد المخزون</span>`:""}<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="color-swatch" style="display:none;background:${p.swatchColor||"#efe9e0"};"><strong>${p.tag}</strong></div></div><div class="card-body">${p.promo?`<span class="promo-pill">${p.promo}</span>`:""}<div class="title">${p.name}</div><div class="sizes">${keys.map(k=>`<button type="button" class="size-btn ${selectedSize[p.id]===k?"active":""}" data-size="${k}" ${p.soldOut?"disabled":""}>${k==="PKG"?"باكج":k}: ${p.oldPrice?`<span class="old-price">${p.oldPrice}</span>`:""}${p.prices[k]} EGP</button>`).join("")}</div><button type="button" class="add-btn" ${p.soldOut?"disabled":""}>${p.soldOut?"نفد المخزون":"أضف للسلة"}</button></div>`;
+        card.querySelectorAll(".size-btn").forEach(b=>b.addEventListener("click",()=>{ if(p.soldOut)return; selectedSize[p.id]=b.dataset.size; renderProducts(); }));
+        card.querySelector(".add-btn").addEventListener("click",()=>{ if(p.soldOut)return; const s=selectedSize[p.id], pr=p.prices[s], ex=cart.find(i=>i.id===p.id&&i.size===s); if(ex)ex.qty+=1; else cart.push({id:p.id,name:p.name,size:s,price:pr,qty:1}); renderCart(); });
+        grid.appendChild(card);
+      });
     }
-
-    function enterStore() {
-      document.getElementById("splash").style.display = "none";
-      document.getElementById("storePage").classList.add("active");
+    document.querySelectorAll(".filter-btn").forEach(b=>b.addEventListener("click",()=>{ document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active"); activeCat=b.dataset.cat; renderProducts(); }));
+    document.getElementById("searchInput").addEventListener("input",e=>{ searchQuery=e.target.value.trim(); renderProducts(); });
+    function calculateTotals(){ const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0); const discount=appliedCoupon&&subtotal>0?(appliedCoupon.type==="percent"?Math.round(subtotal*appliedCoupon.value/100):Math.min(subtotal,appliedCoupon.value)):0; return {subtotal,discount,total:Math.max(0,subtotal-discount)}; }
+    function renderCart(){
+      document.getElementById("cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
+      const el = document.getElementById("cartItems"); el.innerHTML = cart.length?"":"<p style='color:var(--muted)'>السلة فارغة.</p>";
+      cart.forEach((item,i)=>{ const r=document.createElement("div"); r.className="cart-item"; r.innerHTML=`<div><strong>${item.name}</strong><br><small>${item.size} — ${item.price*item.qty} EGP</small></div><div class="qty-controls"><button class="qty-btn dec-btn" type="button">-</button><span>${item.qty}</span><button class="qty-btn inc-btn" type="button">+</button><button class="remove-btn" type="button">حذف</button></div>`; r.querySelector(".dec-btn").addEventListener("click",()=>{item.qty>1?item.qty--:cart.splice(i,1);renderCart();}); r.querySelector(".inc-btn").addEventListener("click",()=>{item.qty++;renderCart();}); r.querySelector(".remove-btn").addEventListener("click",()=>{cart.splice(i,1);renderCart();}); el.appendChild(r); });
+      const {subtotal,discount,total}=calculateTotals(); document.getElementById("cartSubtotal").textContent=subtotal; document.getElementById("cartDiscount").textContent=discount; document.getElementById("cartTotal").textContent=total;
+      const dr=document.getElementById("discountRow"); if(appliedCoupon&&discount>0){dr.style.display="flex";document.getElementById("appliedCodeLabel").textContent=appliedCoupon.code;}else dr.style.display="none";
     }
-
-    function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.getAttribute("data-theme") === "dark";
-      html.setAttribute("data-theme", isDark ? "light" : "dark");
-      document.getElementById("themeBtnSplash").textContent = isDark ? "🌙 الوضع الداكن" : "☀️ الوضع الفاتح";
-      document.getElementById("themeBtnStore").textContent = isDark ? "🌙" : "☀️";
-    }
-
-    function addToCart(id) {
-      const product = products.find(p => p.id === id);
-      if (!product || product.soldOut) return;
-      const existing = cart.find(item => item.id === id);
-      if (existing) existing.qty++;
-      else cart.push({ ...product, qty: 1, size: selectedSize });
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const count = cart.reduce((sum, i) => sum + i.qty, 0);
-      const total = getCartTotal();
-      document.getElementById("cartCount").textContent = `السلة (${count})`;
-      document.getElementById("cartTotal").textContent = `${total} ج.م`;
-    }
-
-    function getCartTotal() {
-      let total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      if (appliedCoupon) total = Math.round(total * 0.9);
-      return total;
-    }
-
-    function applyCoupon() {
-      const code = document.getElementById("couponInput").value.trim().toUpperCase();
-      if (code === "CRUNCH10") {
-        appliedCoupon = code;
-        alert("تم تطبيق خصم 10%!");
-      } else {
-        appliedCoupon = null;
-        alert("كود الخصم غير صحيح.");
-      }
-      updateCartUI();
-      renderCartItems();
-    }
-
-    function renderCartItems() {
-      const box = document.getElementById("cartItems");
-      if (cart.length === 0) {
-        box.innerHTML = "<p>السلة فارغة حالياً.</p>";
-        return;
-      }
-      box.innerHTML = cart.map(i => `
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span>${i.name} × ${i.qty}</span>
-          <strong>${i.price * i.qty} ج.م</strong>
-        </div>
-      `).join("") + `<hr><div style="display:flex; justify-content:space-between;"><strong>الإجمالي:</strong><strong>${getCartTotal()} ج.م</strong></div>`;
-    }
-
-    function openCart() {
-      renderCartItems();
-      document.getElementById("cartModal").classList.add("active");
-    }
-
-    function closeCart() {
-      document.getElementById("cartModal").classList.remove("active");
-    }
-
-    async function submitOrder(e) {
-      e.preventDefault();
-      if (cart.length === 0) {
-        alert("السلة فارغة! أضيفي منتجاً أولاً.");
-        return;
-      }
-
-      const btn = document.getElementById("submitOrderBtn");
-      btn.disabled = true;
-      btn.textContent = "جاري إرسال الطلب...";
-
-      const orderSummary = cart.map(i => `${i.name} (الكمية: ${i.qty}) - ${i.price * i.qty} ج.م`).join("\n");
-      const payload = {
-        name: document.getElementById("customerName").value.trim(),
-        phone: document.getElementById("customerPhone").value.trim(),
-        address: document.getElementById("customerAddress").value.trim(),
-        notes: document.getElementById("customerNotes").value.trim(),
-        coupon: appliedCoupon || "لا يوجد",
-        total: `${getCartTotal()} ج.م`,
-        order_details: orderSummary
-      };
-
-      try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        if (res.ok) {
-          alert("تم استلام طلبك بنجاح! سنتواصل معكِ قريباً.");
-          cart = [];
-          appliedCoupon = null;
-          document.getElementById("orderForm").reset();
-          updateCartUI();
-          closeCart();
-        } else {
-          alert("حدث خطأ أثناء إرسال الطلب، يرجى المحاولة مرة أخرى.");
-        }
-      } catch (err) {
-        alert("تعذر الاتصال بالسيرفر، تأكدي من الإنترنت وحاولي مرة أخرى.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "تأكيد وإرسال الطلب";
-      }
-    }
-
-    renderProducts();
+    const couponInput=document.getElementById("couponInput"), couponMsg=document.getElementById("couponMsg");
+    document.getElementById("applyCouponBtn").addEventListener("click",()=>{ const c=couponInput.value.trim().toUpperCase(); if(!c){appliedCoupon=null;couponMsg.textContent="تم إزالة الكود.";renderCart();return;} const f=COUPONS[c]; if(!f){appliedCoupon=null;couponMsg.textContent="الكود غير صحيح.";renderCart();return;} appliedCoupon={code:c,...f}; couponMsg.textContent=f.type==="percent"?`خصم ${f.value}%`:`خصم ${f.value} EGP`; renderCart(); });
+    const cartDrawer=document.getElementById("cartDrawer"), ordersDrawer=document.getElementById("ordersDrawer");
+    document.getElementById("openCart").addEventListener("click",()=>cartDrawer.classList.add("open"));
+    document.getElementById("closeCart").addEventListener("click",()=>cartDrawer.classList.remove("open"));
+    document.getElementById("openOrdersDrawer").addEventListener("click",()=>{renderOrdersDrawer();ordersDrawer.classList.add("open");});
+    document.getElementById("closeOrdersDrawer").addEventListener("click",()=>ordersDrawer.classList.remove("open"));
+    function buildOrderText(o){ return [`طلب جديد - Crunch N More (${o.id})`,o.createdAt,...o.items.map(c=>`- ${c.name} (${c.size}) × ${c.qty} = ${c.price*c.qty} EGP`),`الإجمالي: ${o.total} EGP`,`الاسم: ${o.customer.name}`,`العنوان: ${o.customer.address}`,`الرقم: ${o.customer.phone}`].join("\n"); }
+    function renderReceipt(o,msg){ const box=document.getElementById("receiptBox"), txt=buildOrderText(o), wa=WHATSAPP_NUMBER?`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(txt)}`:""; box.innerHTML=`<strong>تم تسجيل طلبك ✓</strong><div>رقم الطلب: <strong>${o.id}</strong></div>${msg?`<small>${msg}</small>`:""}<div><strong>الإجمالي: ${o.total} EGP</strong></div><div class="receipt-actions">${wa?`<a class="wa-btn" href="${wa}" target="_blank" rel="noopener noreferrer">إرسال عبر واتساب</a>`:""}<button type="button" class="secondary-btn" id="copyReceiptBtn">نسخ الفاتورة</button></div>`; box.style.display="flex"; document.getElementById("copyReceiptBtn").addEventListener("click",()=>navigator.clipboard?.writeText(txt)); }
+    function renderOrdersDrawer(){ const o=loadOrders(); document.getElementById("ordersCount").textContent=o.length; document.getElementById("ordersList").innerHTML=o.length?o.map(x=>`<div class="order-history-card"><strong>${x.id}</strong><small>${x.customer.name} — ${x.total} EGP</small></div>`).join(""):"<p style='color:var(--muted)'>لا توجد طلبات مسجلة بعد.</p>"; }
+    document.getElementById("checkoutForm").addEventListener("submit",async e=>{ e.preventDefault(); if(!cart.length){document.getElementById("formNote").textContent="أضيفي منتجاً للسلة.";return;} const {subtotal,discount,total}=calculateTotals(); const order={id:"CNM-"+Date.now().toString().slice(-6),createdAt:new Date().toLocaleString("ar-EG"),items:[...cart],coupon:discount>0?appliedCoupon.code:null,subtotal,discount,total,customer:{name:customerName.value.trim(),address:customerAddress.value.trim(),phone:customerPhone.value.trim(),backupPhone:backupPhone.value.trim()}}; let msg="أضيفي رابط Formspree لتفعيل الإيميل."; if(FORMSPREE_ENDPOINT){ try{const r=await fetch(FORMSPREE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({details:buildOrderText(order)})}); msg=r.ok?"تم الإرسال للإيميل.":"تعذر الإرسال للإيميل.";}catch{msg="تعذر الاتصال بالإيميل.";} } const orders=loadOrders(); orders.unshift(order); saveOrders(orders); cart.length=0; appliedCoupon=null; e.target.reset(); renderCart(); renderReceipt(order,msg); });
+    renderProducts(); renderCart(); renderOrdersDrawer();
   </script>
 </body>
 </html>
